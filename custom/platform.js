@@ -2,8 +2,7 @@
  * Deck-aligned platform blocks (Dec 2026, from "AGILE Investor Deck – New Direction, Nov 2026").
  * Home:
  *   A  (not shown since Dec 2026) "The future of commerce is agentic": 3 market stats + vision.
- *   B  after Live Assist   "One commerce layer. Many retailers. Any AI agent." 3-layer stack
- *                          (AI ecosystem / Agile platform / retailer systems) with data flowing.
+ *   B  after Live Assist   Retail media built around shopper intent, from a request to a full basket.
  *   C  before the reports  "Why Agile wins": proof / speed / founder + the network flywheel.
  * Solutions:
  *   00 after the hero      "The platform": six intelligence engines + the same layer stack,
@@ -41,12 +40,13 @@
   const head = (tag, label, body, cls = "") => { const [id, p] = panel(body, "p"); return `<${tag} class="${cls}" data-agt="1" role="button" tabindex="0" aria-controls="${id}" aria-expanded="false">${label}</${tag}>${p}`; };
 
   const chips = (a) => a.map((x) => `<span>${esc(x)}</span>`).join("");
+  const pipe = (up = false) => `<div class="pl-pipe${up ? " up" : ""}" aria-hidden="true"><i></i><i></i><i></i></div>`;
   const stack = () => `
     <div class="pl-stack" aria-label="Agile architecture">
       <div class="pl-layer top"><small>AI ecosystem</small><div class="pl-chips">${chips(["LLMs", "AI agents", "Commerce platforms"])}</div></div>
-      <div class="pl-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+      ${pipe()}
       <div class="pl-layer mid"><small>Agile Commerce Intelligence Platform</small><div class="pl-chips">${chips(["API", "MCP", "Intelligence engines", "Execution services"])}</div><em>Normalize · Enrich · Authorize · Serve</em></div>
-      <div class="pl-pipe up" aria-hidden="true"><i></i><i></i><i></i></div>
+      ${pipe(true)}
       <div class="pl-layer bot"><small>Retailer systems</small><div class="pl-chips">${chips(["Catalog", "PIM", "ERP", "Inventory", "Pricing", "POS"])}</div></div>
     </div>`;
 
@@ -57,13 +57,21 @@
     <div class="pl-vision">${more("Our vision", `<p>The commerce infrastructure layer that enables AI agents to discover, build full carts and act on physical retail.</p>`)}</div>
   </div></section>`;
 
-  const blockB = () => `<section class="pl pl-layer-sec dark" id="pl-layer"><div class="pl-wrap pl-split pl-rv">
+  const blockB = () => `<section class="pl pl-retail-media dark" id="pl-layer"><div class="pl-wrap pl-split">
     <div class="pl-copy">
-      <span class="pl-eyebrow">Under the hood</span>
-      <h2 class="pl-h2">One commerce layer. Many retailers. Any&nbsp;<span class="g">AI&nbsp;agent.</span></h2>
-      ${more("Learn more", `<p class="pl-sub">Agile standardizes retail intelligence and exposes it through APIs and AI-native interfaces.</p><p class="pl-note">Retailers retain control of their data, permissions, pricing and customer relationships.</p>`)}
+      <h2 class="pl-h2"><span class="g">Retail media</span> built around shopper intent</h2>
+      <p class="pl-sub">Agile builds a basket from your catalog and local stock, with room for relevant brands in the shopping list.</p>
+      ${more("Learn more", `<p class="pl-sub">Shoppers can start by typing, speaking or taking a photo. Agile connects catalog, inventory, pricing and point-of-sale systems. API and MCP integrations give AI assistants and commerce platforms access to retailer-approved data.</p><p class="pl-note">Retailers retain control of their data, permissions, pricing and customer relationships.</p>`)}
     </div>
-    ${stack()}
+    <figure class="pl-basket-demo">
+      <blockquote class="pl-basket-request">“I’m making stir-fry for four.”</blockquote>
+      <div class="pl-basket-scene">
+        <img class="pl-basket-photo" src="/assets/journey/grocery/retail-media-basket.jpg" alt="A shopping basket with rice noodles, broccoli, snap peas and a red pepper" width="1050" height="700" loading="lazy" decoding="async">
+        <div class="pl-basket-bottle">
+          <img src="/assets/journey/grocery/soy-sauce.png" alt="Soy sauce" width="192" height="192" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </figure>
   </div></section>`;
 
   const blockC = () => `<section class="pl pl-why" id="pl-why"><div class="pl-wrap pl-rv">

@@ -263,8 +263,8 @@
               radial-gradient(700px 500px at 100% 100%, hsl(150 45% 40% / .14), transparent 70%),
               radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0) 0 0 / 26px 26px; }
 #ag-scale .jr-end > .ag-wrap { position: relative; }
-.jr-end-head { max-width: 980px; }
-.jr-end-h { margin: 0; font-size: clamp(36px, 5.4vw, 78px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.jr-end-head { max-width: 1100px; }
+.jr-end-h { margin: 0; font-size: clamp(15px, 4.8vw, 62px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
 .jr-end-h span { background: linear-gradient(90deg, hsl(150 55% 62%), hsl(160 60% 75%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* outcome tiles: real photos */
@@ -311,7 +311,6 @@
 
 @media (max-width: 1000px) { .jr-tiles { grid-template-columns: repeat(2, 1fr); } .jr-tile { aspect-ratio: 4 / 3.4; } }
 @media (max-width: 760px) {
-  .jr-end-h { font-size: 34px; }
   .jr-tiles { gap: 10px; }
   .jr-tile { aspect-ratio: 3 / 4; border-radius: 18px; }
   .jr-tile i { left: 12px; top: 12px; width: 36px; height: 36px; border-radius: 11px; }

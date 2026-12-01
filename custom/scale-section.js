@@ -199,7 +199,7 @@ import { animateJourneySwitch, mountJourneyPicker } from "./journey-picker.js";
   const resultHtml = () => `<div class="jr-end"><div class="ag-wrap">
       <div class="jr-end-head ag-rv">
         <span class="jr-kick">The result</span>
-        <h2 class="jr-end-h">A smarter, easier, more personalized <span>shopping experience</span></h2>
+        <h2 class="jr-end-h">A smarter, easier, more personalized <br><span>shopping experience</span></h2>
       </div>
       <div class="jr-tiles ag-rv">${OUTCOMES.map((o) => `<div class="jr-tile"><div class="jr-tile-img" style="background-image:url('${U(o.img)}');background-position:${o.pos}"></div><div class="jr-tile-t"><b>${o.t}</b><span>${o.d}</span></div></div>`).join("")}</div>
       <div class="jr-cta-row ag-rv"><a class="jr-cta" href="/contact">Bring it to your stores</a></div>

@@ -66,6 +66,79 @@
 @keyframes plDown { from { top: -12px; } to { top: 100%; } }
 @keyframes plUp { from { top: 100%; } to { top: -12px; } }
 
+/* Home retail media example */
+.pl-retail-media.dark { overflow: clip; background: #172820; }
+.pl-retail-media.dark::before {
+  background: radial-gradient(ellipse at 79% 54%, #3859458c, transparent 67%);
+}
+@media (min-width: 901px) {
+  .pl-retail-media .pl-split { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); }
+}
+.pl-basket-demo { min-width: 0; margin: 0; }
+.pl-basket-request {
+  margin: 0 0 14px;
+  color: #eff4e9;
+  font-size: clamp(18px, 2.1vw, 29px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.pl-basket-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  aspect-ratio: 3 / 2;
+  border-radius: clamp(14px, 2vw, 23px);
+  background: #9ba784;
+  box-shadow: 0 26px 55px #0b191957;
+}
+.pl-basket-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pl-basket-bottle {
+  position: absolute;
+  top: 54%;
+  left: 71%;
+  width: 30%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.pl-basket-bottle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: rotate(-16deg);
+  filter: drop-shadow(5px 8px 4px #24251583);
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pl-basket-demo { view-timeline: --pl-basket block; }
+    .pl-basket-request {
+      animation: plBasketRequest ease-out both;
+      animation-timeline: --pl-basket;
+      animation-range: entry 4% entry 29%;
+    }
+    .pl-basket-photo {
+      animation: plBasketFrame linear both;
+      animation-timeline: --pl-basket;
+      animation-range: entry 9% entry 98%;
+    }
+    .pl-basket-bottle img {
+      animation: plBasketDrop linear both;
+      animation-timeline: --pl-basket;
+      animation-range: entry 43% entry 92%;
+    }
+  }
+}
+@keyframes plBasketRequest { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: none; } }
+@keyframes plBasketFrame { from { transform: scale(1.045); } to { transform: none; } }
+@keyframes plBasketDrop {
+  0% { opacity: 0; transform: translate(58%, -55%) rotate(24deg) scale(.9); }
+  58% { opacity: 1; transform: translate(14%, -8%) rotate(2deg) scale(1.04); animation-timing-function: ease-out; }
+  83% { opacity: 1; transform: translate(-1%, 2%) rotate(-19deg); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: rotate(-16deg); }
+}
+
 /* C — why */
 .pl-why { background: hsl(140 20% 97%); }
 .pl-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
