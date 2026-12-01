@@ -3,7 +3,7 @@
  * Home:
  *   A  (not shown since Dec 2026) "The future of commerce is agentic": 3 market stats + vision.
  *   B  after Live Assist   Retail media built around shopper intent, from a request to a full basket.
- *   C  before the reports  "Why Agile wins": proof / speed / founder + the network flywheel.
+ *   C  before the reports  "Why Agile wins": a DIY project with proof and rollout details.
  * Solutions:
  *   00 after the hero      "The platform": six intelligence engines + the same layer stack,
  *                          then a "Where it shows up" lead-in to chapters 01–03.
@@ -27,11 +27,10 @@
     { t: "Store & Execution Intelligence", d: "Locates products, routes shoppers and connects to purchase." },
   ];
   const WHY = [
-    { k: "Proof", t: "Paying in 4 worlds", d: "Grocery, health, electronics and DIY retailers, in 10 months." },
-    { k: "Speed", t: "Zero hardware", d: "Runs on the phones, screens and carts a store already has. Live in weeks." },
-    { k: "Founder", t: "Built and sold a retailer", d: "Shay Bejerano founded and ran Quik, Israel’s online supermarket." },
+    { t: "Paying in 4 worlds", d: "Grocery, health, electronics and DIY retailers, in 10 months." },
+    { t: "Zero hardware", d: "Runs on the phones, screens and carts a store already has. Live in weeks." },
+    { t: "Built and sold a retailer", d: "Shay Bejerano founded and ran Quik, Israel’s online supermarket." },
   ];
-  const FLY = ["More retailers", "Better coverage", "More useful AI experiences", "More demand", "Stronger retailer economics"];
 
   // Dropdowns reuse the site-wide mechanism in collapse.js: [data-agt] toggles, [data-agc] panels.
   let uid = 0;
@@ -59,7 +58,7 @@
 
   const blockB = () => `<section class="pl pl-retail-media dark" id="pl-layer"><div class="pl-wrap pl-split">
     <div class="pl-copy">
-      <h2 class="pl-h2"><span class="g">Retail media</span> built around shopper intent</h2>
+      <h2 class="pl-h2 pl-home-heading"><span class="g">Retail media</span> <br>built around shopper intent</h2>
       <p class="pl-sub">Agile builds a basket from your catalog and local stock, with room for relevant brands in the shopping list.</p>
       ${more("Learn more", `<p class="pl-sub">Shoppers can start by typing, speaking or taking a photo. Agile connects catalog, inventory, pricing and point-of-sale systems. API and MCP integrations give AI assistants and commerce platforms access to retailer-approved data.</p><p class="pl-note">Retailers retain control of their data, permissions, pricing and customer relationships.</p>`)}
     </div>
@@ -74,11 +73,27 @@
     </figure>
   </div></section>`;
 
-  const blockC = () => `<section class="pl pl-why" id="pl-why"><div class="pl-wrap pl-rv">
-    <span class="pl-eyebrow">Why Agile wins</span>
-    <h2 class="pl-h2">Proof, speed and a founder who has done it&nbsp;before.</h2>
-    <div class="pl-cards">${WHY.map((w) => `<div class="pl-card"><small>${esc(w.k)}</small>${head("h3", esc(w.t), esc(w.d))}</div>`).join("")}</div>
-    <div class="pl-fly"><small>The moat is the commerce network</small><div>${FLY.map((f) => `<span>${esc(f)}</span>`).join("<i>→</i>")}</div></div>
+  const blockC = () => `<section class="pl pl-why" id="pl-why"><div class="pl-wrap pl-split">
+    <div class="pl-why-copy">
+      <span class="pl-eyebrow">Why Agile wins</span>
+      <h2 class="pl-h2 pl-home-heading">The right parts for the job</h2>
+      <p class="pl-sub">Turn a shopper’s project into a complete kit using the catalog and store systems you already have.</p>
+      ${more("Learn more", `${WHY.map((item) => `<p class="pl-sub"><strong>${esc(item.t)}.</strong> ${esc(item.d)}</p>`).join("")}
+        <p class="pl-sub">As more retailers join, broader catalog coverage makes shopping results more useful and brings more demand back to retailers.</p>`)}
+    </div>
+    <figure class="pl-workbench">
+      <img class="pl-workbench-photo" src="/assets/journey/shelf-workbench.jpg" alt="An oak shelf board, two metal brackets and brass screws on a workbench" width="1050" height="700" loading="lazy" decoding="async">
+      <figcaption class="pl-workbench-note">
+        <span class="pl-workbench-request">“I want to put up a shelf.”</span>
+        <span class="pl-shelf-sketch" aria-hidden="true">
+          <i class="pl-shelf-line"></i>
+          <i class="pl-shelf-bracket"></i>
+          <i class="pl-shelf-bracket"></i>
+          <i class="pl-shelf-guide"></i>
+        </span>
+        <span class="pl-workbench-parts">Board · 2 brackets · Screws</span>
+      </figcaption>
+    </figure>
   </div></section>`;
 
   const blockSolutions = () => `<section class="pl pl-sol" id="platform"><div class="pl-wrap pl-rv">

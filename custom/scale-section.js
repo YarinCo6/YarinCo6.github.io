@@ -14,6 +14,7 @@
  */
 import { mountHeroIntro } from "./hero-intro.js";
 import { animateJourneySwitch, mountJourneyPicker } from "./journey-picker.js";
+import { getReloadPosition } from "./scroll-position.js";
 
 (function () {
   "use strict";
@@ -268,6 +269,7 @@ import { animateJourneySwitch, mountJourneyPicker } from "./journey-picker.js";
   }
 
   function mount(hero) {
+    const reloadPosition = getReloadPosition();
     const stage = hero.querySelector(".ah-stage");
     mountHeroIntro(stage);
     const experience = document.createElement("div");
@@ -299,7 +301,7 @@ import { animateJourneySwitch, mountJourneyPicker } from "./journey-picker.js";
     scene = { hero, stage, experience, picker, copy: stage.querySelector(".ah-copy"), active: null };
     measureScene();
     selectJourney = mountJourneyPicker(picker, {
-      initialJourney: location.hash === "#ag-diy" ? "diy" : "grocery",
+      initialJourney: reloadPosition?.journey ?? (location.hash === "#ag-diy" ? "diy" : "grocery"),
       onJourneyChange(name, animate) {
         const previous = scene.active;
         const next = journeys.find(({ section }) => section.id === `ag-${name}`);
@@ -326,7 +328,7 @@ import { animateJourneySwitch, mountJourneyPicker } from "./journey-picker.js";
       e.preventDefault(); history.pushState({}, "", "/contact"); dispatchEvent(new PopStateEvent("popstate")); scrollTo(0, 0);
     });
     tick();
-    followJourneyLink();
+    if (!reloadPosition) followJourneyLink();
   }
 
   function tickJourney(journey, progress, inView, reduced) {

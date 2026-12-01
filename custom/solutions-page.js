@@ -12,6 +12,8 @@
  * Layered on the compiled build: hides the original sections and renders this in place.
  * Section ids sales-team / in-store-kiosk / online are kept for the navbar's Solutions menu.
  */
+import { getReloadPosition } from "./scroll-position.js";
+
 (function () {
   "use strict";
   const IMG = {
@@ -279,7 +281,9 @@
     new IntersectionObserver((es) => es.forEach((e) => { const v = R && R.fin.video; if (!v) return; if (e.isIntersecting && !reduced) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.35 }).observe(R.fin.screen);
     render();
     loop();
-    if (["#sales-team", "#in-store-kiosk", "#online"].includes(location.hash)) setTimeout(() => jump(location.hash.slice(1)), 120);
+    if (!getReloadPosition() && ["#sales-team", "#in-store-kiosk", "#online"].includes(location.hash)) {
+      setTimeout(() => jump(location.hash.slice(1)), 120);
+    }
   }
   function unmount() {
     if (host) host.remove();

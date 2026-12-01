@@ -6,18 +6,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <script>
-      // Reload at the top. Ordinary visits still honor section links and history.
-      if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
-        const restoration = history.scrollRestoration;
-        history.scrollRestoration = "manual";
-        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-        window.addEventListener("pageshow", () => {
-          requestAnimationFrame(() => { history.scrollRestoration = restoration; });
-        }, { once: true });
-      }
-    </script>
+    <script type="module" src="/custom/scroll-position.js"></script>
 
     <!-- Google Analytics (disabled locally so dev visits are not tracked) --><!--
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WY30S721HR"></script>
@@ -65,7 +54,7 @@
     <script defer src="/custom/reports-carousel.js"></script>
     <!-- Local: redesigned /solutions page -->
     <link rel="stylesheet" href="/custom/solutions-page.css">
-    <script defer src="/custom/solutions-page.js"></script>
+    <script type="module" src="/custom/solutions-page.js"></script>
     <!-- Local: redesigned /how-it-works page -->
     <link rel="stylesheet" href="/custom/how-page.css">
     <script defer src="/custom/how-page.js"></script>
