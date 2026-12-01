@@ -115,11 +115,9 @@
     const main = document.querySelector("main");
     if (!main) return;
     if (path === "/" || path === "/index.html") {
-      // Dec 2026: the home page tells the slide-9 shopper journey; the market stats (block A),
-      // the go-to-market band and the reports carousel are hidden to keep the focus.
+      // The home page tells the slide-9 shopper journey, with reports after Why Agile.
       [...main.querySelectorAll("section h2")].forEach((h) => {
-        const t = h.textContent.trim();
-        if (t === "Win one vertical deeply, then replicate" || t === "Latest Business Reports") h.closest("section").style.display = "none";
+        if (h.textContent.trim() === "Win one vertical deeply, then replicate") h.closest("section").style.display = "none";
       });
       const scale = document.getElementById("ag-scale");
       insert("after", scale, blockB(), "pl-layer");

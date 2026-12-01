@@ -4,7 +4,7 @@
  * - If a short heading/label sits right above it (h3–h6, or a short p/span), that
  *   element becomes the toggle (chevron added). Otherwise a small "Read more" /
  *   "Show all N" button is inserted above it.
- * - Skipped: nav, footer, forms, page heroes (the block holding the H1), and the
+ * - Skipped: nav, footer, forms, page heroes, the animated homepage intro, and the
  *   custom Live Assist section (#ag-scale), which has its own dropdowns.
  * Works on top of the compiled build without moving React's nodes: it only adds
  * data-attributes and inserts toggle buttons. When porting to the Lovable source,
@@ -14,7 +14,7 @@
   "use strict";
   const MIN_CHARS = 90;
   const LABEL_MAX = 60;
-  const SKIP = "nav, footer, form, [data-pl], #ag-scale, #ag-sol, #ag-how, #ag-contact, #ag-cases, [data-agc], [data-agt]";
+  const SKIP = "nav, footer, form, .ah-hero, [data-pl], #ag-scale, #ag-sol, #ag-how, #ag-contact, #ag-cases, [data-agc], [data-agt]";
   let uid = 0;
 
   const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join("").trim();

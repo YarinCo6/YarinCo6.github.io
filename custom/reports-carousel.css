@@ -1,4 +1,5 @@
 /* Home "Latest Business Reports" 3D carousel — see reports-carousel.js */
+main section:has(.agrc-stage) { overflow-x: clip; }
 .agrc-stage { position: relative !important; display: block !important; height: var(--agrc-h, 520px); perspective: 1400px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; transition: height .35s ease; }
 .agrc-stage:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 8px; border-radius: 12px; }
 .agrc-stage.dragging { cursor: grabbing; }
@@ -27,5 +28,6 @@
 .agrc-stage .group[style*="preserve-3d"] { transform: none !important; }
 .agrc-stage > div > a { -webkit-font-smoothing: antialiased; backface-visibility: hidden; }
 
-/* No green tint over the image on hover; the title turning green is enough. */
+/* Keep the image and title colors stable when hovering over a report. */
 .agrc-stage .overflow-hidden.rounded-t-lg > .absolute.inset-0 { display: none !important; }
+.agrc-stage .group:hover h3 { color: hsl(var(--foreground)); }

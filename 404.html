@@ -6,6 +6,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <script>
+      // Reload at the top. Ordinary visits still honor section links and history.
+      if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+        const restoration = history.scrollRestoration;
+        history.scrollRestoration = "manual";
+        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        window.addEventListener("pageshow", () => {
+          requestAnimationFrame(() => { history.scrollRestoration = restoration; });
+        }, { once: true });
+      }
+    </script>
+
     <!-- Google Analytics (disabled locally so dev visits are not tracked) --><!--
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WY30S721HR"></script>
     <script>
@@ -31,10 +44,13 @@
     
     <script type="module" crossorigin src="/assets/index-DRCHIn-o.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DJnJFpAU.css">
+    <link rel="stylesheet" href="/custom/navigation.css">
+    <link rel="stylesheet" href="/custom/hero-intro.css">
     <!-- Local prototype: "Smarter Retail at Scale" redesign variants (see CHANGES.md) -->
     <link rel="stylesheet" href="/custom/scale-section.css">
     <link rel="stylesheet" href="/custom/journey.css">
-    <script defer src="/custom/scale-section.js"></script>
+    <link rel="stylesheet" href="/custom/journey-picker.css">
+    <script type="module" src="/custom/scale-section.js"></script>
     <!-- Local: deck-aligned platform blocks (home + solutions), Dec 2026 -->
     <link rel="stylesheet" href="/custom/platform.css">
     <script defer src="/custom/platform.js"></script>

@@ -114,7 +114,7 @@
   }
 
   function render() {
-    if (!S || !S.sec.isConnected) return;
+    if (!S || !S.sec.isConnected || S.sec.style.display === "none") return;
     const vh = innerHeight;
     const pb = reduced ? 1 : clamp((vh - S.band.getBoundingClientRect().top) / (vh * 0.8));
     const pc = reduced ? 1 : clamp((vh - S.card.getBoundingClientRect().top) / (vh * 0.65));
@@ -158,7 +158,11 @@
 
   let raf = 0;
   const run = () => { if (raf) { raf = 0; render(); } };
-  const req = () => { if (!raf) { raf = requestAnimationFrame(run); setTimeout(run, 60); } };
+  const req = () => {
+    if (!S || S.sec.style.display === "none" || raf) return;
+    raf = requestAnimationFrame(run);
+    setTimeout(run, 60);
+  };
   addEventListener("scroll", req, { passive: true });
   let rz = 0;
   addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (S && S.sec.isConnected) { S.h2.style.transform = ""; placeBridge(); render(); } }, 150); });
