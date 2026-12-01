@@ -6,7 +6,7 @@
  *   - one floating phone in 3D on top; its screen changes per step and it re-angles,
  *   - step 3: real product photos fly out of the phone; step 5: the phone becomes an AR
  *     window onto the aisle behind it ("Bay 22"); step 6: purchase confirmed burst.
- *   - no step rail: a big outlined step number, the title, one line and the Agile engine.
+ *   - no step numbers or rail: the phone shows the progress; each step is a title + one line.
  * Framed as "what your shopper experiences, powered by Agile" (Agile is the layer, not a
  * consumer app). After the pinned part: outcomes + CTA, then the "Learn more" dropdowns.
  * Photos: Unsplash (free license), stored locally in /assets/journey. Demo values (prices, distance, bay, times) are placeholders.
@@ -28,7 +28,7 @@
     { t: "Smart Guidance & Project Plan", d: "A step-by-step plan and exactly what it takes.", e: "Project Intelligence", app: "Project plan", bg: PH.bench, pos: "50% 50%" },
     { t: "Personalized Recommendations", d: "The right parts, from this retailer’s live catalog.", e: "Product & Basket Intelligence", app: "Recommended for you", bg: PH.wall, pos: "50% 40%" },
     { t: "Find the Nearest Store", d: "In stock, at the right price, 2.3 km away.", e: "Inventory & Pricing Intelligence", app: "Nearest store", bg: PH.aisle, pos: "50% 50%" },
-    { t: "In-Store Navigation", d: "Straight to the right bay. No wandering.", e: "Store & Execution Intelligence", app: "In store", bg: PH.bay, pos: "30% 40%" },
+    { t: "In-Store Navigation", d: "Straight to the right bay, in minutes.", e: "Store & Execution Intelligence", app: "In store", bg: PH.bay, pos: "30% 40%" },
     { t: "Smart Checkout & Purchase", d: "Paid in seconds. A sale the store can attribute.", e: "Execution Services", app: "Checkout", bg: PH.pay, pos: "50% 30%" },
   ];
   const PRODUCTS = [
@@ -37,10 +37,10 @@
     { n: "Pliers & driver set", p: "$22", img: PH.tools, r: "4.6" },
   ];
   const OUTCOMES = [
-    { t: "Intent-based commerce", ic: "target" },
-    { t: "Personalized recommendations", ic: "user" },
-    { t: "Seamless online-to-store", ic: "store" },
-    { t: "Bigger baskets & loyalty", ic: "chart" },
+    { t: "Intent-based commerce", d: "Shoppers ask for outcomes, in their own words", ic: "target", img: PH.drip, pos: "50% 45%" },
+    { t: "Personalized recommendations", d: "The right parts for the job and the budget", ic: "user", img: PH.wall, pos: "50% 40%" },
+    { t: "Seamless online-to-store", d: "From a chat to the right bay", ic: "store", img: PH.bay, pos: "25% 30%" },
+    { t: "Bigger baskets & loyalty", d: "Whole projects in a single basket", ic: "chart", img: PH.bench, pos: "50% 50%" },
   ];
   const DETAILS = [
     ["AI understands intent", "A shopper asks for a project, mission or solution in natural language. The LLM manages the conversation and the intent."],
@@ -131,8 +131,7 @@
       <div class="ag-wrap jr-in">
         <div class="jr-copy">
           <span class="jr-kick">Your shopper’s journey · powered by Agile</span>
-          <div class="jr-steps">${STEPS.map((s, i) => `<div class="jr-step${i === 0 ? " on" : ""}"><span class="jr-n">0${i + 1}</span><h2 class="jr-h">${s.t}</h2><p>${s.d}</p></div>`).join("")}</div>
-          <div class="jr-count"><b>01</b><span>/ 06</span><i><u></u></i></div>
+          <div class="jr-steps">${STEPS.map((s, i) => `<div class="jr-step${i === 0 ? " on" : ""}"><h2 class="jr-h">${s.t}</h2><p>${s.d}</p></div>`).join("")}</div>
         </div>
         <div class="jr-phone-wrap" data-s="0">
           ${PRODUCTS.map((x, i) => `<div class="jr-fly f${i}"><img src="${U(x.img)}" alt=""><span>${x.p}</span></div>`).join("")}
@@ -145,19 +144,22 @@
         </div>
       </div>
     </div></div>
-    <div class="jr-end"><div class="ag-wrap ag-rv">
-      <div class="jr-banner">${ic("cart")}<b>A smarter, easier, more personalized DIY shopping experience</b></div>
-      <div class="jr-outs">${OUTCOMES.map((o) => `<div>${ic(o.ic)}<span>${o.t}</span></div>`).join("")}</div>
-      <a class="jr-cta" href="/contact">Bring it to your stores</a>
+    <div class="jr-end"><div class="ag-wrap">
+      <div class="jr-end-head ag-rv">
+        <span class="jr-kick">The result</span>
+        <h2 class="jr-end-h">A smarter, easier, more personalized <span>DIY shopping experience</span></h2>
+      </div>
+      <div class="jr-tiles ag-rv">${OUTCOMES.map((o) => `<div class="jr-tile"><div class="jr-tile-img" style="background-image:url('${U(o.img)}');background-position:${o.pos}"></div><div class="jr-tile-t"><b>${o.t}</b><span>${o.d}</span></div></div>`).join("")}</div>
+      <div class="jr-cta-row ag-rv"><a class="jr-cta" href="/contact">Bring it to your stores</a></div>
+      <div class="jr-learn ag-rv">
+        <span class="jr-learn-h">Learn more</span>
+        <div class="jr-learn-row">${DETAILS.map(([t, b], i) => `<div class="jr-lc"><button type="button" class="jr-lc-btn" aria-expanded="false"><span class="jr-lc-logo" aria-hidden="true"></span><b>${t}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="jr-lc-panel"><div><p>${b}</p></div></div></div>`).join("")}</div>
+      </div>
     </div></div>
-    <div class="ag-details"><div class="ag-wrap"><div class="ag-rv">
-      <div class="ag-details-h">Learn more</div>
-      <div class="ag-acc">${DETAILS.map(([t, b]) => accItem(t, b)).join("")}</div>
-    </div></div></div>
   </section>`;
 
   // ---------- no orphan words inside the phone ----------
-  const GLUE = ".jr-hello b, .jr-bub, .jr-plan li, .jr-prod b, .jr-basket b, .jr-eta span, .jr-stock, .jr-ar span, .jr-find b, .jr-find span, .jr-ok-t, .jr-hero-img span";
+  const GLUE = ".jr-hello b, .jr-bub, .jr-plan li, .jr-prod b, .jr-basket b, .jr-eta span, .jr-stock, .jr-ar span, .jr-find b, .jr-find span, .jr-ok-t, .jr-hero-img span, .jr-end-h, .jr-tile-t span, .jr-lc-panel p, .jr-step p";
   function noOrphans(root) {
     root.querySelectorAll(GLUE).forEach((el) => {
       const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
@@ -177,8 +179,9 @@
   function mount() {
     host.innerHTML = html();
     noOrphans(host);
+    requestAnimationFrame(sizeLearn);
     const q = (s) => [...host.querySelectorAll(s)];
-    R = { track: host.querySelector(".ag-track"), steps: q(".jr-step"), panes: q(".jr-pane"), apps: q(".jr-app b"), bgs: q(".jr-bg"), wrap: host.querySelector(".jr-phone-wrap"), num: host.querySelector(".jr-count b"), bar: host.querySelector(".jr-count u") };
+    R = { track: host.querySelector(".ag-track"), steps: q(".jr-step"), panes: q(".jr-pane"), apps: q(".jr-app b"), bgs: q(".jr-bg"), wrap: host.querySelector(".jr-phone-wrap") };
     last = -1;
     if (io) io.disconnect();
     io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ag-in"); io.unobserve(e.target); } }), { threshold: 0.15 });
@@ -195,7 +198,6 @@
     const r = R.track.getBoundingClientRect(), span = r.height - innerHeight;
     const p = span > 0 ? clamp(-r.top / span) : 1;
     const f = seg(p, 0.02, 0.97) * 6, s = Math.min(5, Math.floor(f)), local = clamp(f - s);
-    R.bar.style.transform = `scaleX(${clamp(f / 6).toFixed(4)})`;
     // slow zoom on the active photo, driven by scroll
     if (!reduced) R.bgs[s].style.transform = `scale(${(1.14 - 0.1 * local).toFixed(4)})`;
     if (s === last) return;
@@ -205,7 +207,6 @@
     R.bgs.forEach((x, i) => x.classList.toggle("on", i === s));
     R.panes.forEach((x, i) => { x.classList.toggle("on", i === s); x.classList.toggle("past", i < s); });
     R.wrap.dataset.s = String(s);
-    R.num.textContent = "0" + (s + 1);
   }
   let raf = 0;
   const run = () => { if (raf) { raf = 0; tick(); } };
@@ -213,7 +214,29 @@
   addEventListener("scroll", req, { passive: true });
   addEventListener("resize", () => { last = -1; req(); });
 
+  // the three "Learn more" cards open to the same size: every text gets the tallest one's height
+  function sizeLearn() {
+    if (!host) return;
+    const ps = [...host.querySelectorAll(".jr-lc-panel p")];
+    ps.forEach((p) => { p.style.minHeight = ""; });
+    if (!matchMedia("(min-width: 761px)").matches) return;
+    const h = Math.max(...ps.map((p) => p.offsetHeight));
+    ps.forEach((p) => { p.style.minHeight = h + "px"; });
+  }
+  addEventListener("resize", () => sizeLearn());
+
   function onHostClick(e) {
+    const lc = e.target.closest(".jr-lc-btn");
+    if (lc) {
+      // side by side (desktop/tablet) the three cards open and close together, at one shared height;
+      // stacked (mobile) each card opens on its own
+      const open = !lc.parentElement.classList.contains("open");
+      const row = matchMedia("(min-width: 761px)").matches;
+      const cards = row ? [...host.querySelectorAll(".jr-lc")] : [lc.parentElement];
+      sizeLearn();
+      cards.forEach((c) => { c.classList.toggle("open", open); c.querySelector(".jr-lc-btn").setAttribute("aria-expanded", open); });
+      return;
+    }
     const a = e.target.closest(".ag-acc-btn");
     if (a) { const open = a.parentElement.classList.toggle("open"); a.setAttribute("aria-expanded", open); }
   }

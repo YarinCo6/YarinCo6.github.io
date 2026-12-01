@@ -233,3 +233,90 @@
 .jr-find > div { min-width: 0; }
 .jr-find b { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 900px) { .jr-find { gap: 8px; padding: 7px 9px 7px 7px; } .jr-find img { width: 32px; height: 32px; } .jr-find b { font-size: 11.5px; } .jr-find span { font-size: 10.5px; } .jr-find em { font-size: 11.5px; padding: 4px 8px; } }
+
+/* Dec 2026: buttons inside the phone are black with white text (no green fill + dark text).
+   The basket bar turns light so its black "Add all" button stands out. */
+.jr-basket { background: #fff; color: hsl(220 20% 10%); border: 1px solid hsl(220 15% 88%); }
+.jr-basket .jr-ic { color: hsl(150 40% 42%); }
+.jr-basket span { background: #0d1014; color: #fff; }
+.jr-find em { background: #0d1014; color: #fff; }
+.jr-fly span { background: #0d1014; color: #fff; }
+.jr-screen { text-align: left; }
+.jr-screen .s6 { text-align: center; }
+
+/* ---------- closing section v2: continues the dark cinematic scene ---------- */
+#ag-scale .jr-end { position: relative; overflow: hidden; padding: clamp(80px, 11vw, 150px) 0 clamp(64px, 8vw, 110px); background: #07090c; color: #fff; }
+#ag-scale .jr-end::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(900px 500px at 15% 0%, hsl(150 45% 40% / .22), transparent 70%),
+              radial-gradient(700px 500px at 100% 100%, hsl(150 45% 40% / .14), transparent 70%),
+              radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0) 0 0 / 26px 26px; }
+#ag-scale .jr-end > .ag-wrap { position: relative; }
+.jr-end-head { max-width: 980px; }
+.jr-end-h { margin: 0; font-size: clamp(36px, 5.4vw, 78px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.jr-end-h span { background: linear-gradient(90deg, hsl(150 55% 62%), hsl(160 60% 75%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* outcome tiles: real photos */
+.jr-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(40px, 5vw, 64px); }
+.jr-tile { position: relative; aspect-ratio: 3 / 4; border-radius: 26px; overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 80px -40px rgba(0,0,0,.9); }
+.jr-tile-img { position: absolute; inset: 0; background-size: cover; transform: scale(1.18); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); z-index: -2; }
+.jr-tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,7,10,.15) 0%, rgba(5,7,10,.25) 40%, rgba(5,7,10,.92) 100%); transition: background .4s; }
+.jr-tiles.ag-in .jr-tile-img { transform: scale(1.04); }
+.jr-tile:hover .jr-tile-img { transform: scale(1.12); transition-duration: .9s; }
+.jr-tile i { position: absolute; left: 18px; top: 18px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(10px); color: #fff; }
+.jr-tile i .jr-ic { width: 22px; height: 22px; }
+.jr-tile-t { position: absolute; left: 20px; right: 20px; bottom: 20px; }
+.jr-tile-t b { display: block; font-size: clamp(19px, 1.6vw, 23px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.jr-tile-t span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.72); }
+.jr-tiles.ag-rv .jr-tile { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform 1s cubic-bezier(.2,.8,.2,1); }
+.jr-tiles.ag-in .jr-tile { opacity: 1; transform: none; }
+.jr-tiles.ag-in .jr-tile:nth-child(2) { transition-delay: .1s; } .jr-tiles.ag-in .jr-tile:nth-child(3) { transition-delay: .2s; } .jr-tiles.ag-in .jr-tile:nth-child(4) { transition-delay: .3s; }
+#ag-scale .jr-tiles.ag-rv { opacity: 1; transform: none; }
+
+/* CTA: white on dark, no arrow */
+.jr-cta-row { display: flex; justify-content: center; margin-top: clamp(40px, 5vw, 60px); }
+#ag-scale .jr-cta { margin: 0; padding: 17px 36px; background: #fff; color: #0d1014; font-size: 17px; box-shadow: 0 0 0 8px rgba(255,255,255,.06); }
+#ag-scale .jr-cta:hover { box-shadow: 0 0 0 10px rgba(255,255,255,.1), 0 20px 40px -18px hsl(150 50% 50% / .6); }
+
+/* Learn more: three glass cards, each a dropdown */
+.jr-learn { margin-top: clamp(64px, 8vw, 100px); padding-top: 34px; border-top: 1px solid rgba(255,255,255,.1); }
+.jr-learn-h { display: block; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 18px; }
+.jr-learn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+.jr-lc { border-radius: 20px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: background .3s, border-color .3s; }
+.jr-lc:hover, .jr-lc.open { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+.jr-lc-btn { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; padding: 20px 20px; cursor: pointer; font-family: inherit; }
+.jr-lc-btn:focus-visible { outline: 2px solid hsl(150 50% 60%); outline-offset: 2px; border-radius: 20px; }
+.jr-lc-btn b { font-size: 17px; font-weight: 700; color: #fff; }
+.jr-lc-btn svg { margin-left: auto; width: 20px; height: 20px; color: rgba(255,255,255,.6); flex-shrink: 0; transition: transform .35s; }
+.jr-lc.open .jr-lc-btn svg { transform: rotate(180deg); }
+.jr-lc-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.jr-lc-dot.d0 { background: #fff; }
+.jr-lc-dot.d1 { background: transparent; border: 2px dashed rgba(255,255,255,.6); }
+.jr-lc-dot.d2 { background: hsl(150 50% 58%); box-shadow: 0 0 12px hsl(150 50% 58% / .8); }
+.jr-lc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+.jr-lc.open .jr-lc-panel { grid-template-rows: 1fr; }
+.jr-lc-panel > div { overflow: hidden; }
+.jr-lc-panel p { margin: 0; padding: 0 20px 20px 42px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.7); }
+
+@media (max-width: 1000px) { .jr-tiles { grid-template-columns: repeat(2, 1fr); } .jr-tile { aspect-ratio: 4 / 3.4; } }
+@media (max-width: 760px) {
+  .jr-end-h { font-size: 34px; }
+  .jr-tiles { gap: 10px; }
+  .jr-tile { aspect-ratio: 3 / 4; border-radius: 18px; }
+  .jr-tile i { left: 12px; top: 12px; width: 36px; height: 36px; border-radius: 11px; }
+  .jr-tile i .jr-ic { width: 18px; height: 18px; }
+  .jr-tile-t { left: 12px; right: 12px; bottom: 12px; }
+  .jr-tile-t b { font-size: 15px; }
+  .jr-tile-t span { font-size: 12px; margin-top: 4px; }
+  .jr-learn-row { grid-template-columns: 1fr; }
+}
+.jr-tile-t b { text-wrap: balance; overflow-wrap: break-word; }
+
+/* Learn more cards: the Agile mark (icon part of the logo) instead of the dots; equal open size */
+.jr-lc-logo { width: 27px; height: 22px; flex-shrink: 0; background: url("/assets/agile-logo-C9QKk4Pb.svg") no-repeat 0 -1.8px / 83px auto; }
+.jr-lc-panel p { padding-left: 59px; box-sizing: border-box; }
+.jr-learn-row { align-items: stretch; }
+
+/* tiles: no icon; titles and lines line up across all four tiles */
+.jr-tile-t b { min-height: 2.3em; display: flex; align-items: flex-end; }
+.jr-tile-t span { min-height: 2.8em; }
+@media (max-width: 760px) { .jr-tile-t span { min-height: 4.2em; } }
