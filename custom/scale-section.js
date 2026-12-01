@@ -1,152 +1,231 @@
 /*
- * "Smarter Retail at Scale" section — chosen redesign: "Live Assist".
- * A sticky tablet plays an AI-assisted sale as the visitor scrolls; the Key Benefits
- * light up step by step. Long copy lives behind "Learn more" dropdowns.
- * Local prototype layered on top of the compiled Lovable build: it hides the original
- * section on the home page and renders this one in its place.
- * When the Lovable source is available, port this into a React component (see CHANGES.md).
- * (The other 9 explored variants are in git history: commit 27270ea.)
+ * Home: the shopper journey (replaces the original "Smarter Retail at Scale" section).
+ * Dec 2026, from deck slide 9 "From AI Search to In-Store Purchase". v2, "cinematic":
+ *   - a dark, full-screen pinned scene; each of the 6 steps has its own real photo filling
+ *     the screen (crossfade + a slow scroll-driven zoom),
+ *   - one floating phone in 3D on top; its screen changes per step and it re-angles,
+ *   - step 3: real product photos fly out of the phone; step 5: the phone becomes an AR
+ *     window onto the aisle behind it ("Bay 22"); step 6: purchase confirmed burst.
+ *   - no step rail: a big outlined step number, the title, one line and the Agile engine.
+ * Framed as "what your shopper experiences, powered by Agile" (Agile is the layer, not a
+ * consumer app). After the pinned part: outcomes + CTA, then the "Learn more" dropdowns.
+ * Photos: Unsplash (free license), stored locally in /assets/journey. Demo values (prices, distance, bay, times) are placeholders.
+ * (The earlier iPad-chat version is in git history.)
  */
 (function () {
   "use strict";
 
-  // ---------- content (taken from the original section) ----------
-  const C = {
-    title: "Smarter Retail at Scale",
-    subT: "A top-tier sales team as your standard",
-    sub: "Experience increased sales with a top-tier sales team as your standard. Data-driven decisions, delivered every time.",
-    empowerT: "Empower in store sales team",
-    empower: "Rapidly elevate every sales team member to top-tier performance. AI assistants deliver intelligent product recommendations, deep insights, upsell and cross-sell opportunities, real-time product information, comparisons, pricing, availability, and beyond.",
-    platformT: "AI-powered platform for retail chains",
-    platform: "An AI-powered platform for retail chains, delivering digital agents that enhance sales, boost conversion rates, and elevate the customer experience across every touchpoint, online & offline.",
-  };
-  const B = [
-    { t: "Increase Sales", i: "up" },
-    { t: "Improved conversion across channels", i: "funnel" },
-    { t: "Enhance customer experience", i: "smile" },
-    { t: "Reduce returns", i: "undo" },
-    { t: "Unified standard top tier experts", i: "award" },
-    { t: "Generate data rich offline and online", i: "db" },
+  const ORIG_TITLE = "Smarter Retail at Scale"; // heading of the original (hidden) bundle section
+  const U = (name) => `/assets/journey/${name}.jpg`; // local copies of the Unsplash photos
+  // Photos: Unsplash (free license), downloaded 2026-12-01. Source ids: drip 1758400826781-a350d02cda6e,
+  // bench 1745426863308-308b92bff031, wall 1759200165738-6366977a73c6, aisle 1631856954655-966f97d809de,
+  // bay 1631856954134-002e438b118c, pay 1647427017458-f6df91d046eb, faucet 1542855368-ca6ea825bca2,
+  // wrench 1611288870280-4a322b8ec7ec, tools 1581166397057-235af2b3c6dd (images.unsplash.com/photo-<id>).
+  const PH = { drip: "drip", bench: "bench", wall: "wall", aisle: "aisle", bay: "bay", pay: "pay", faucet: "faucet", wrench: "wrench", tools: "tools" };
+  const ASK = "I want to fix a leaky faucet";
+  const STEPS = [
+    { t: "AI Search & Intent", d: "It starts with a problem, in the shopper’s own words.", e: "Project Intelligence", app: "AI assistant", bg: PH.drip, pos: "60% 50%" },
+    { t: "Smart Guidance & Project Plan", d: "A step-by-step plan and exactly what it takes.", e: "Project Intelligence", app: "Project plan", bg: PH.bench, pos: "50% 50%" },
+    { t: "Personalized Recommendations", d: "The right parts, from this retailer’s live catalog.", e: "Product & Basket Intelligence", app: "Recommended for you", bg: PH.wall, pos: "50% 40%" },
+    { t: "Find the Nearest Store", d: "In stock, at the right price, 2.3 km away.", e: "Inventory & Pricing Intelligence", app: "Nearest store", bg: PH.aisle, pos: "50% 50%" },
+    { t: "In-Store Navigation", d: "Straight to the right bay. No wandering.", e: "Store & Execution Intelligence", app: "In store", bg: PH.bay, pos: "30% 40%" },
+    { t: "Smart Checkout & Purchase", d: "Paid in seconds. A sale the store can attribute.", e: "Execution Services", app: "Checkout", bg: PH.pay, pos: "50% 30%" },
   ];
-  const ICONS = {
-    up: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
-    funnel: '<path d="M3 4h18l-7 8.5V18l-4 2v-7.5z"/>',
-    smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
-    undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
-    award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
-    db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+  const PRODUCTS = [
+    { n: "Chrome basin faucet", p: "$89", img: PH.faucet, r: "4.7" },
+    { n: "Adjustable wrench", p: "$15", img: PH.wrench, r: "4.8" },
+    { n: "Pliers & driver set", p: "$22", img: PH.tools, r: "4.6" },
+  ];
+  const OUTCOMES = [
+    { t: "Intent-based commerce", ic: "target" },
+    { t: "Personalized recommendations", ic: "user" },
+    { t: "Seamless online-to-store", ic: "store" },
+    { t: "Bigger baskets & loyalty", ic: "chart" },
+  ];
+  const DETAILS = [
+    ["AI understands intent", "A shopper asks for a project, mission or solution in natural language. The LLM manages the conversation and the intent."],
+    ["Retail is fragmented", "Product data, prices, inventory and store operations sit inside disconnected retailer systems. Intent is not a SKU, and AI can inspire a purchase but cannot confidently complete the journey into a physical store."],
+    ["Agile connects the two", "A unified interface turns retailer data into product discovery, complete baskets and purchase pathways. Agile supplies the retailer-specific facts, rules and commercial actions, so the same journey works in any AI assistant, the retailer's own app or in store."],
+  ];
+
+  const IC = {
+    spark: '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+    up: '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+    cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9h18"/>',
+    chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
   };
-  const icon = (k) =>
-    `<svg class="ag-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+  const ic = (k, c = "") => `<svg class="jr-ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
+
+  // ---------- the six phone screens ----------
+  const SCREENS = [
+    `<div class="jr-s s1">
+      <div class="jr-hello">${ic("spark")}<b>What are you working on?</b></div>
+      <div class="jr-bub me">${ASK}</div>
+      <div class="jr-ai"><span class="jr-dots"><i></i><i></i><i></i></span></div>
+      <div class="jr-bub ai">Easy fix. I’ll build your plan, the parts and where to get them today.</div>
+    </div>`,
+    `<div class="jr-s s2">
+      <div class="jr-hero-img" style="background-image:url('${U(PH.bench)}')"><span>${ic("clock")}~45 min · Easy</span></div>
+      <ol class="jr-plan">
+        <li><b>1</b>Shut off the water</li>
+        <li><b>2</b>Remove the old faucet</li>
+        <li><b>3</b>Install and seal the new one</li>
+        <li><b>4</b>Turn on and test</li>
+      </ol>
+    </div>`,
+    `<div class="jr-s s3">
+      ${PRODUCTS.map((x) => `<div class="jr-prod"><img src="${U(x.img)}" alt="${x.n}" loading="lazy"><div><b>${x.n}</b><em>★ ${x.r}</em></div><strong>${x.p}</strong></div>`).join("")}
+      <div class="jr-basket">${ic("cart")}<b>3 items · $126</b><span>Add all</span></div>
+    </div>`,
+    `<div class="jr-s s4">
+      <svg class="jr-map" viewBox="0 0 260 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="260" height="340" class="bg"/>
+        <path class="park" d="M150 30h80v70h-80z M20 220h70v70H20z"/>
+        <path class="water" d="M0 300 C 60 280, 120 320, 260 290 L260 340 L0 340z"/>
+        <path class="rd" d="M0 70H260 M0 170H260 M0 250H260 M60 0V340 M130 0V340 M205 0V340"/>
+        <path class="rd sm" d="M0 120H260 M0 210H260 M95 0V340 M170 0V340"/>
+        <path class="route" pathLength="1" d="M60 300 L60 170 L130 170 L130 70 L205 70 L205 44"/>
+        <circle cx="60" cy="300" r="7" class="me"/>
+        <g class="dest"><circle cx="205" cy="36" r="16"/><path d="M197 39l8-8 8 8v7h-16z"/></g>
+      </svg>
+      <div class="jr-eta"><b>2.3 km</b><span>~7 min</span></div>
+      <div class="jr-stock">${ic("check")}3 of 3 in stock · Branch 4</div>
+    </div>`,
+    `<div class="jr-s s5">
+      <div class="jr-cam" style="background-image:url('${U(PH.bay)}')"></div>
+      <div class="jr-ar">${ic("up")}<b>Bay 22</b><span>Plumbing</span></div>
+      <div class="jr-find">
+        <img src="${U(PH.faucet)}" alt="">
+        <div><b>Basin faucet</b><span>Shelf 3 · left side</span></div>
+        <em>18 m</em>
+      </div>
+    </div>`,
+    `<div class="jr-s s6">
+      <div class="jr-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="jr-ok">${ic("check")}</div>
+      <b class="jr-ok-t">Purchase confirmed</b>
+      <div class="jr-thumbs">${PRODUCTS.map((x) => `<img src="${U(x.img)}" alt="">`).join("")}</div>
+      <div class="jr-rcpt">
+        <div><span>Total</span><b>$126</b></div>
+        <div><span>Store</span><b>Branch 4</b></div>
+        <div><span>Checkout</span><b>42 sec</b></div>
+      </div>
+    </div>`,
+  ];
 
   const accItem = (t, body) =>
     `<div class="ag-acc-item"><button class="ag-acc-btn" type="button" aria-expanded="false"><span>${t}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ag-acc-panel"><div><p>${body}</p></div></div></div>`;
 
-  const html = () => `<section class="ag-sec ag-v1">
-    <div class="ag-track"><div class="ag-sticky"><div class="ag-wrap ag-v1-grid">
-      <div class="ag-v1-left">
-        <span class="ag-eyebrow">Agile platform</span>
-        <h2 class="ag-h2">Smarter Retail at <span class="ag-g">Scale</span></h2>
-        <p class="ag-kicker">Scroll to watch an associate close a sale with Agile.</p>
-        <ul class="ag-v1-list">${B.map((b) => `<li>${icon(b.i)}<span>${b.t}</span></li>`).join("")}</ul>
+  const html = () => `<section class="ag-sec jr">
+    <div class="ag-track"><div class="ag-sticky jr-stage">
+      <div class="jr-bgs" aria-hidden="true">${STEPS.map((s, i) => `<div class="jr-bg b${i}${i === 0 ? " on" : ""}" style="background-image:url('${U(s.bg)}');background-position:${s.pos}"></div>`).join("")}</div>
+      <div class="jr-shade" aria-hidden="true"></div>
+      <div class="ag-wrap jr-in">
+        <div class="jr-copy">
+          <span class="jr-kick">Your shopper’s journey · powered by Agile</span>
+          <div class="jr-steps">${STEPS.map((s, i) => `<div class="jr-step${i === 0 ? " on" : ""}"><span class="jr-n">0${i + 1}</span><h2 class="jr-h">${s.t}</h2><p>${s.d}</p></div>`).join("")}</div>
+          <div class="jr-count"><b>01</b><span>/ 06</span><i><u></u></i></div>
+        </div>
+        <div class="jr-phone-wrap" data-s="0">
+          ${PRODUCTS.map((x, i) => `<div class="jr-fly f${i}"><img src="${U(x.img)}" alt=""><span>${x.p}</span></div>`).join("")}
+          <div class="jr-phone"><div class="jr-screen">
+            <div class="jr-bar"><span>9:41</span><i></i></div>
+            <div class="jr-app">${STEPS.map((s, i) => `<b class="${i === 0 ? "on" : ""}">${s.app}</b>`).join("")}</div>
+            <div class="jr-view">${SCREENS.map((h, i) => `<div class="jr-pane${i === 0 ? " on" : ""}">${h}</div>`).join("")}</div>
+            <div class="jr-by">powered by <b>Agile</b></div>
+          </div></div>
+        </div>
       </div>
-      <div class="ag-v1-device"><div class="ag-v1-screen">
-        <div class="ag-v1-top"><span class="ag-live"></span><b>Agile Assist</b><em>Store #12 · Electronics</em></div>
-        <div class="ag-v1-chat"><div class="ag-v1-feed">
-          <div class="ag-msg me" data-s="0">Customer needs a laptop for video editing, budget around $1,500.</div>
-          <div class="ag-msg ai" data-s="1"><div class="ag-prod"><i></i><div><b>Creator Pro 15</b><small>Best match · 32GB RAM · RTX graphics</small></div><strong>$1,449</strong></div></div>
-          <div class="ag-msg ai" data-s="2">Compared 3 models: renders 22% faster than the next option. Plain-language summary ready to share.</div>
-          <div class="ag-msg ai" data-s="3">Skip the Slim 14 for this customer: high return rate for heavy editing.</div>
-          <div class="ag-msg ai" data-s="4"><b>Upsell:</b> 1TB SSD + 3-year care plan <span class="ag-pill">+$189</span></div>
-          <div class="ag-msg ai" data-s="5">In stock: 4 units · Aisle 7. Or ship to home tomorrow.</div>
-          <div class="ag-msg ok" data-s="6">✓ Sale closed · Basket $1,638 · Insights synced</div>
-          <div class="ag-typing"><i></i><i></i><i></i></div>
-        </div></div>
-      </div></div>
-    </div></div></div>
+    </div></div>
+    <div class="jr-end"><div class="ag-wrap ag-rv">
+      <div class="jr-banner">${ic("cart")}<b>A smarter, easier, more personalized DIY shopping experience</b></div>
+      <div class="jr-outs">${OUTCOMES.map((o) => `<div>${ic(o.ic)}<span>${o.t}</span></div>`).join("")}</div>
+      <a class="jr-cta" href="/contact">Bring it to your stores</a>
+    </div></div>
     <div class="ag-details"><div class="ag-wrap"><div class="ag-rv">
       <div class="ag-details-h">Learn more</div>
-      <div class="ag-acc">${accItem(C.subT, C.sub)}${accItem(C.empowerT, C.empower)}${accItem(C.platformT, C.platform)}</div>
+      <div class="ag-acc">${DETAILS.map(([t, b]) => accItem(t, b)).join("")}</div>
     </div></div></div>
   </section>`;
 
-  // ---------- no orphan words: glue the last two words of each text block ----------
-  // (CSS text-wrap: pretty/balance does the same in browsers that support it; this covers the rest.)
-  const GLUE = ".ag-h2, .ag-kicker, .ag-v1-list span, .ag-msg, .ag-prod small, .ag-acc-btn > span, .ag-acc-panel p";
+  // ---------- no orphan words inside the phone ----------
+  const GLUE = ".jr-hello b, .jr-bub, .jr-plan li, .jr-prod b, .jr-basket b, .jr-eta span, .jr-stock, .jr-ar span, .jr-find b, .jr-find span, .jr-ok-t, .jr-hero-img span";
   function noOrphans(root) {
     root.querySelectorAll(GLUE).forEach((el) => {
-      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      const nodes = [];
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
       while (w.nextNode()) nodes.push(w.currentNode);
-      let seenWord = false; // a word already exists after the current position
       for (let i = nodes.length - 1; i >= 0; i--) {
-        const t = nodes[i].nodeValue;
-        const search = seenWord ? t : t.replace(/\s+$/, "");
-        const k = search.lastIndexOf(" ");
-        if (k >= 0 && (k > 0 || i > 0)) { nodes[i].nodeValue = t.slice(0, k) + " " + t.slice(k + 1); break; }
-        if (search.trim()) seenWord = true;
+        const t = nodes[i].nodeValue.replace(/s+$/, ""), k = t.lastIndexOf(" ");
+        if (k > 0) { nodes[i].nodeValue = t.slice(0, k) + " " + t.slice(k + 1); break; }
+        if (t.trim()) break;
       }
     });
   }
 
-  // ---------- mount ----------
-  let host = null, sec = null, io = null, step = -1, els = null;
+  // ---------- mount / scroll ----------
+  let host = null, sec = null, io = null, R = null, last = -1;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function mount() {
     host.innerHTML = html();
     noOrphans(host);
-    els = {
-      track: host.querySelector(".ag-track"),
-      msgs: [...host.querySelectorAll(".ag-msg")],
-      lis: [...host.querySelectorAll(".ag-v1-list li")],
-      feed: host.querySelector(".ag-v1-feed"),
-      chat: host.querySelector(".ag-v1-chat"),
-      typing: host.querySelector(".ag-typing"),
-    };
-    step = -1;
+    const q = (s) => [...host.querySelectorAll(s)];
+    R = { track: host.querySelector(".ag-track"), steps: q(".jr-step"), panes: q(".jr-pane"), apps: q(".jr-app b"), bgs: q(".jr-bg"), wrap: host.querySelector(".jr-phone-wrap"), num: host.querySelector(".jr-count b"), bar: host.querySelector(".jr-count u") };
+    last = -1;
     if (io) io.disconnect();
     io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ag-in"); io.unobserve(e.target); } }), { threshold: 0.15 });
     host.querySelectorAll(".ag-rv").forEach((el) => io.observe(el));
+    host.querySelector(".jr-cta").addEventListener("click", (e) => {
+      // SPA navigation through the site's own router (React Router listens to popstate)
+      e.preventDefault(); history.pushState({}, "", "/contact"); dispatchEvent(new PopStateEvent("popstate")); scrollTo(0, 0);
+    });
     tick();
   }
 
   function tick() {
-    if (!els || !els.track.isConnected) return;
-    const r = els.track.getBoundingClientRect(), span = r.height - innerHeight;
+    if (!R || !R.track.isConnected) return;
+    const r = R.track.getBoundingClientRect(), span = r.height - innerHeight;
     const p = span > 0 ? clamp(-r.top / span) : 1;
-    const s = Math.min(6, Math.floor(seg(p, 0.03, 0.92) * 7));
-    if (s === step) return;
-    step = s;
-    els.msgs.forEach((m) => m.classList.toggle("on", +m.dataset.s <= s));
-    els.lis.forEach((li, i) => li.classList.toggle("on", i < s));
-    els.typing.classList.toggle("on", s < 6);
-    const over = els.feed.offsetHeight - (els.chat.clientHeight - 32);
-    els.feed.style.transform = `translateY(${-Math.max(0, over)}px)`;
+    const f = seg(p, 0.02, 0.97) * 6, s = Math.min(5, Math.floor(f)), local = clamp(f - s);
+    R.bar.style.transform = `scaleX(${clamp(f / 6).toFixed(4)})`;
+    // slow zoom on the active photo, driven by scroll
+    if (!reduced) R.bgs[s].style.transform = `scale(${(1.14 - 0.1 * local).toFixed(4)})`;
+    if (s === last) return;
+    last = s;
+    R.steps.forEach((x, i) => x.classList.toggle("on", i === s));
+    R.apps.forEach((x, i) => x.classList.toggle("on", i === s));
+    R.bgs.forEach((x, i) => x.classList.toggle("on", i === s));
+    R.panes.forEach((x, i) => { x.classList.toggle("on", i === s); x.classList.toggle("past", i < s); });
+    R.wrap.dataset.s = String(s);
+    R.num.textContent = "0" + (s + 1);
   }
-  // rAF for smoothness, with a timer fallback for throttled/background tabs
   let raf = 0;
   const run = () => { if (raf) { raf = 0; tick(); } };
   const req = () => { if (!raf) { raf = requestAnimationFrame(run); setTimeout(run, 60); } };
   addEventListener("scroll", req, { passive: true });
-  addEventListener("resize", () => { step = -1; req(); });
+  addEventListener("resize", () => { last = -1; req(); });
 
   function onHostClick(e) {
     const a = e.target.closest(".ag-acc-btn");
-    if (!a) return;
-    const open = a.parentElement.classList.toggle("open");
-    a.setAttribute("aria-expanded", open);
+    if (a) { const open = a.parentElement.classList.toggle("open"); a.setAttribute("aria-expanded", open); }
   }
 
   const findSec = () => {
-    const h = [...document.querySelectorAll("main section h2")].find((e) => e.textContent.trim() === C.title);
+    const h = [...document.querySelectorAll("main section h2")].find((e) => e.textContent.trim() === ORIG_TITLE);
     return h ? h.closest("section") : null;
   };
 
   function ensure() {
     const onHome = location.pathname === "/" || location.pathname === "/index.html";
-    if (!onHome) { if (host) { host.remove(); host = null; sec = null; els = null; } return; }
+    if (!onHome) { if (host) { host.remove(); host = null; sec = null; R = null; } return; }
     const s = findSec();
     if (!s) return;
     if (s !== sec || !host || !host.isConnected) {
@@ -164,7 +243,4 @@
   let pend = false;
   new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; ensure(); }, 30); } }).observe(document.documentElement, { childList: true, subtree: true });
   ensure();
-
-  // Clear the stored switcher choice from the prototype phase.
-  try { localStorage.removeItem("ag-scale-variant"); } catch (e) {}
 })();

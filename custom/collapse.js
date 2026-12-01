@@ -14,7 +14,7 @@
   "use strict";
   const MIN_CHARS = 90;
   const LABEL_MAX = 60;
-  const SKIP = "nav, footer, form, #ag-scale, #ag-sol, #ag-how, #ag-contact, #ag-cases, [data-agc], [data-agt]";
+  const SKIP = "nav, footer, form, [data-pl], #ag-scale, #ag-sol, #ag-how, #ag-contact, #ag-cases, [data-agc], [data-agt]";
   let uid = 0;
 
   const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join("").trim();

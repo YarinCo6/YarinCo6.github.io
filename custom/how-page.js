@@ -13,19 +13,23 @@
 (function () {
   "use strict";
   const IMG = [
-    { src: "/assets/implementation-discovery-B6jxrqhp.jpg", w: 1920, h: 1280, alt: "Discovery and needs assessment" },
-    { src: "/assets/implementation-goals-DvkBRQBO.png", w: 1313, h: 875, alt: "Goals, milestones and execution plan" },
-    { src: "/assets/implementation-deployment-DOPcpDiZ.png", w: 1313, h: 875, alt: "Deployment and support" },
+    { src: "/assets/implementation-discovery-B6jxrqhp.jpg", w: 1920, h: 1280, alt: "Level 1: Discoverability" },
+    { src: "/assets/implementation-goals-DvkBRQBO.png", w: 1313, h: 875, alt: "Level 2: Live commerce" },
+    { src: "/assets/implementation-deployment-DOPcpDiZ.png", w: 1313, h: 875, alt: "Level 3: Transaction" },
   ];
+  // Three participation levels (deck: "Make participation a growth opportunity, not a data donation").
+  // Each level unlocks three kinds of data/actions; the ribbon walks through all nine.
   const STEPS = [
-    { t: "Discovery and needs assessment", short: "In-depth consultations and assessments", days: [1, 2], label: "Discovery",
-      body: "Every successful partnership starts with understanding your unique needs and challenges. We conduct in-depth consultations and assessments to gain insight into your business and goals." },
-    { t: "Goals, milestones and execution plan", short: "Goals, safety guardrails and milestones", days: [3, 4], label: "Goals & plan",
-      body: "Clear goals are essential for progress. We work with you to set goals, safety guardrails and define milestones that mark our journey towards success." },
-    { t: "Deployment and support", short: "Quick impact on KPIs, sales and growth.", days: [5, 7], label: "Deployment & support",
-      body: "Quick impact on KPIs, sales and growth. We're committed to sharing knowledge every step of the way." },
+    { t: "Discoverability", short: "Become discoverable across AI experiences", days: [1, 3], label: "Discoverability",
+      body: "Level 1 shares catalog, product content and store locations. Your products become discoverable to AI agents, LLMs and commerce platforms, with no new hardware." },
+    { t: "Live commerce", short: "Reliable recommendations and store-level availability", days: [4, 6], label: "Live commerce",
+      body: "Level 2 adds price, promotions and branch inventory. AI experiences can now recommend what is actually in stock, at the right price, in the shopper’s nearest branch." },
+    { t: "Transaction", short: "Turn AI-driven intent into attributable sales", days: [7, 9], label: "Transaction",
+      body: "Level 3 enables baskets, reservations and purchase handoff. Intent that starts in an AI conversation ends as a measurable sale in your store." },
   ];
-  const DAY_PHASE = [0, 0, 1, 1, 2, 2, 2];
+  const ITEMS = ["Catalog", "Content", "Stores", "Price", "Promos", "Inventory", "Basket", "Reserve", "Purchase"];
+  const N = ITEMS.length;
+  const DAY_PHASE = [0, 0, 0, 1, 1, 1, 2, 2, 2];
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -39,13 +43,13 @@
   <section class="hw-hero">
     <div class="hw-wrap hw-hero-in">
       <div class="hw-copy">
-        <span class="hw-kick">Implementation</span>
+        <span class="hw-kick">Onboarding</span>
         <h1 class="hw-h1">How It <span>Works?</span></h1>
-        <p class="hw-sub">One week implementation</p>
+        <p class="hw-sub">Three levels of participation</p>
         <div class="hw-mini">${STEPS.map((s, i) => `<a href="#the-week" data-phase="${i}"><b>0${i + 1}</b>${esc(s.label)}</a>`).join("")}</div>
       </div>
       <div class="hw-strips" aria-hidden="true">
-        ${[1, 2, 3, 4, 5, 6, 7].map((d) => `<div class="hw-strip" data-day="${d}"><div class="hw-slice"></div><span>Day ${d}</span></div>`).join("")}
+        ${ITEMS.map((it, k) => `<div class="hw-strip" data-day="${k + 1}"><div class="hw-slice"></div><span>${it}</span></div>`).join("")}
         ${STEPS.map((s, i) => `<em class="hw-group g${i}"><b>0${i + 1}</b>${esc(s.label)}</em>`).join("")}
       </div>
     </div>
@@ -55,7 +59,7 @@
     <div class="hw-track"><div class="hw-sticky">
       <div class="hw-wrap hw-week-grid">
         <div class="hw-left">
-          <div class="hw-day"><small>Day</small><b>1</b><span>/ 7</span></div>
+          <div class="hw-day"><small>Level</small><b>1</b><span>/ 3</span></div>
           <div class="hw-phases">
             ${STEPS.map((s, i) => `<div class="hw-phase${i === 0 ? " on" : ""}"><span class="hw-pn">0${i + 1}</span><h2 class="hw-h2">${esc(s.t)}</h2><p class="hw-short">${esc(s.short)}</p></div>`).join("")}
           </div>
@@ -63,34 +67,34 @@
         <div class="hw-stage">
           <figure class="hw-photo" data-i="0"><img src="${IMG[0].src}" alt="${IMG[0].alt}">
             <span class="hw-focus" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="hw-chip c1">In-depth consultations</span><span class="hw-chip c2">Assessments</span><span class="hw-chip c3">Your business &amp; goals</span>
+            <span class="hw-chip c1">Catalog</span><span class="hw-chip c2">Product content</span><span class="hw-chip c3">Stores</span>
           </figure>
           <figure class="hw-photo" data-i="1"><img src="${IMG[1].src}" alt="${IMG[1].alt}">
             <div class="hw-panel hw-flow">
               <svg viewBox="0 0 320 70" aria-hidden="true"><path class="hw-draw" pathLength="1" d="M70 35 H125"/><path class="hw-draw" pathLength="1" d="M195 35 H250"/></svg>
-              <span class="n n1">Goals</span><span class="n n2">Guardrails</span><span class="n n3">Milestones</span>
+              <span class="n n1">Price</span><span class="n n2">Promotions</span><span class="n n3">Inventory</span>
             </div>
           </figure>
           <figure class="hw-photo" data-i="2"><img src="${IMG[2].src}" alt="${IMG[2].alt}">
             <div class="hw-panel hw-kpi">
-              <div class="hw-kpi-tags"><span>KPIs ↑</span><span>Sales ↑</span><span>Growth ↑</span></div>
+              <div class="hw-kpi-tags"><span>Basket ✓</span><span>Reservation ✓</span><span>Purchase ✓</span></div>
               <svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
                 <path class="hw-area" d="M0 82 L40 74 L80 76 L120 60 L160 52 L200 38 L240 30 L300 10 L300 90 L0 90 Z"/>
                 <path class="hw-draw" pathLength="1" vector-effect="non-scaling-stroke" d="M0 82 L40 74 L80 76 L120 60 L160 52 L200 38 L240 30 L300 10"/>
               </svg>
             </div>
-            <span class="hw-chip c4">Support, every step</span>
+            <span class="hw-chip c4">Attributable sales</span>
           </figure>
         </div>
       </div>
       <div class="hw-wrap hw-ribbon">
-        <div class="hw-days">${[1, 2, 3, 4, 5, 6, 7].map((d) => `<div class="hw-cell"><span>Day ${d}</span>${[2, 4, 7].includes(d) ? `<i class="hw-flag" data-d="${d}"></i>` : ""}</div>`).join("")}<b class="hw-fill"></b></div>
-        <div class="hw-labels"><span style="grid-column:1 / 3">Discovery</span><span style="grid-column:3 / 5">Goals &amp; plan</span><span style="grid-column:5 / 8">Deployment &amp; support</span></div>
+        <div class="hw-days">${ITEMS.map((it, k) => `<div class="hw-cell"><span>${it}</span>${[3, 6, 9].includes(k + 1) ? `<i class="hw-flag" data-d="${k + 1}"></i>` : ""}</div>`).join("")}<b class="hw-fill"></b></div>
+        <div class="hw-labels"><span style="grid-column:1 / 4">Level 1</span><span style="grid-column:4 / 7">Level 2</span><span style="grid-column:7 / 10">Level 3</span></div>
       </div>
     </div></div>
     <div class="hw-wrap hw-more">
       <div class="hw-more-h">The details</div>
-      ${STEPS.map((s, i) => acc(`0${i + 1} · ${s.t}`, s.body)).join("")}
+      ${STEPS.map((s, i) => acc(`Level ${i + 1} · ${s.t}`, s.body)).join("")}
     </div>
   </section>
 
@@ -100,8 +104,8 @@
       <path class="hw-loop-line" pathLength="1" d="M200 80 C 150 10, 40 10, 40 80 C 40 150, 150 150, 200 80 C 250 10, 360 10, 360 80 C 360 150, 250 150, 200 80 Z"/>
       <circle class="hw-loop-dot" r="6"><animateMotion dur="5s" repeatCount="indefinite" path="M200 80 C 150 10, 40 10, 40 80 C 40 150, 150 150, 200 80 C 250 10, 360 10, 360 80 C 360 150, 250 150, 200 80 Z"/></circle>
     </svg>
-    <p class="hw-close-t">We're committed to sharing knowledge every step of the way.</p>
-    <span class="hw-close-k">After day 7 · ongoing support</span>
+    <p class="hw-close-t">Retailers control what is shared, with whom and for what purpose.</p>
+    <span class="hw-close-k">Participation is a growth opportunity, not a data donation</span>
   </section>
 </div>`;
 
@@ -198,18 +202,20 @@
     const hero = q(".hw-hero").getBoundingClientRect(), hp = clamp(-hero.top / hero.height);
     if (hero.bottom > 0) {
       const k = innerWidth < 760 ? 0.35 : 1;
-      R.strips.forEach((s, i) => { s.style.transform = `translateY(${(((i % 2 ? 1 : -1) * 10 + [0, 22, -6, 16, -12, 6, 20][i]) * k * (1 - hp) - hp * (60 + i * 18)).toFixed(1)}px)`; });
+      R.strips.forEach((s, i) => { s.style.transform = `translateY(${(((i % 2 ? 1 : -1) * 10 + [0, 22, -6, 16, -12, 6, 20, -4, 12][i]) * k * (1 - hp) - hp * (60 + i * 18)).toFixed(1)}px)`; });
       R.copy.style.transform = `translateY(${(-hp * 70).toFixed(1)}px)`;
       R.copy.style.opacity = (1 - seg(hp, 0.3, 0.85)).toFixed(3);
     }
     // the week
     const r = R.track.getBoundingClientRect(), span = r.height - innerHeight;
     const p = reduced ? 1 : span > 0 ? clamp(-r.top / span) : 0;
-    const dayF = 1 + seg(p, 0.02, 0.92) * 6.999, day = Math.floor(dayF), ph = DAY_PHASE[day - 1];
+    const dayF = 1 + seg(p, 0.02, 0.92) * (N - 0.001), day = Math.floor(dayF), ph = DAY_PHASE[day - 1];
     if (day !== R.lastDay) {
       R.lastDay = day;
-      R.day.textContent = day;
-      R.day.classList.remove("tick"); void R.day.offsetWidth; R.day.classList.add("tick");
+      if (R.day.textContent !== String(ph + 1)) {
+        R.day.textContent = ph + 1;
+        R.day.classList.remove("tick"); void R.day.offsetWidth; R.day.classList.add("tick");
+      }
       R.cells.forEach((c, i) => c.classList.toggle("on", i < day));
       R.flags.forEach((f) => f.classList.toggle("on", day >= +f.dataset.d));
     }
@@ -218,7 +224,7 @@
       R.phases.forEach((x, i) => x.classList.toggle("on", i === ph));
       R.photos.forEach((x, i) => { x.dataset.d = String(i - ph); });
     }
-    R.fill.style.width = (seg(dayF, 1, 8) * 100).toFixed(2) + "%";
+    R.fill.style.width = (seg(dayF, 1, N + 1) * 100).toFixed(2) + "%";
     // phase-local drawing
     const local = (i) => { const [a, b] = STEPS[i].days; return seg(dayF, a, b + 1); };
     R.flowDraw.forEach((d, k) => { d.style.strokeDashoffset = (1 - ease(seg(local(1), 0.15 + k * 0.3, 0.45 + k * 0.3))).toFixed(4); });

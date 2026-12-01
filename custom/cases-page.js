@@ -13,7 +13,7 @@
 (function () {
   "use strict";
   const FILMS = [
-    { n: "01", t: "Mobile AI Assistant", src: "/videos/hardware-chain-stores.mp4", poster: "" },
+    { n: "01", t: "DIY chain · Mobile AI Assistant", src: "/videos/hardware-chain-stores.mp4", poster: "" },
     { n: "02", t: "Sales Representative AI Assistant", src: "/videos/case-study-demo.mp4", poster: "/videos/case-study-poster.png" },
   ];
   const LOGOS = [
@@ -33,7 +33,7 @@
     <div class="cs-wrap cs-hero-in">
       <div class="cs-copy">
         <h1 class="cs-h1">Case <span>Studies</span></h1>
-        <p class="cs-sub">See Agile AI in action</p>
+        <p class="cs-sub">Live with paying retailers in grocery, health, electronics and DIY</p>
         <div class="cs-index">${FILMS.map((f, i) => `<a href="#reel-${i}" data-reel="${i}"><b>${f.n}</b>${f.t}</a>`).join("")}</div>
       </div>
       <div class="cs-screens" aria-hidden="true">

@@ -21,13 +21,13 @@
   };
   const VIDEO = "/videos/salesteam-demo.mp4";
   const T = {
-    sub: "AI agents drive conversion across every retail touchpoint",
-    teamIntro: "Turn every associate into a top-tier sales expert with AI expert conversation agent in dual-mode ready:",
+    sub: "One commerce layer. Many retailers. Any AI agent. Plus the surfaces that bring it to the store floor and online.",
+    teamIntro: "The commerce layer in every associate’s hand, on the phones and tablets the store already has. One conversation agent, dual-mode ready, backed by live catalog, price and branch inventory:",
     assoc: ["Associates get real-time product data", "Special offers", "Competitors' pricing", "Full catalog availability", "Upsell & cross sell opportunities"],
     cust: ["Easy to understand product specs", "Ratings", "Measurements", "Energy ratings", "Product comparisons", "Pricing", "Availability", "Delivery options", "Map product location in store"],
-    kioskLede: "In store kiosk AI agents",
+    kioskLede: "From intent to the right aisle, on the screens a store already has",
     kiosk: ["Remote management in store offers", "AI expert conversation agent understands the customer needs with instant product match", "Easy to understand product information, ratings, product comparison, price, special offers, availability", "Map product location in store", "Personalized upsell and cross sell opportunities", "Fast checkout & pay", "Minimize returns rate"],
-    onlineLede: "AI Agent on retailer's site and app 24/7",
+    onlineLede: "On the retailer's site and app 24/7, connected to live branch stock",
     online: ["Maximize customers retention in your site/app", "Product information, ratings, price, products comparison, special offers, measurements, availability and delivery options", "Upsell and cross sell opportunities", "Fast checkout & pay", "Minimize returns rate"],
   };
   // Product card faces (demo data shown on the Sales Team card)
@@ -71,10 +71,11 @@
   <section class="sp-hero">
     <div class="sp-wrap sp-hero-in">
       <div class="sp-hero-copy">
-        <span class="sp-kick">Sales floor · Kiosk · Online</span>
+        <span class="sp-kick">Platform · Sales floor · Screens · Online</span>
         <h1 class="sp-h1">Our <span>Solutions</span></h1>
         <p class="sp-sub">${T.sub}</p>
         <div class="sp-hero-index">
+          <a href="#platform" data-jump="platform"><b>00</b>Platform</a>
           <a href="#sales-team" data-jump="sales-team"><b>01</b>Sales Team</a>
           <a href="#in-store-kiosk" data-jump="in-store-kiosk"><b>02</b>In Store Kiosk</a>
           <a href="#online" data-jump="online"><b>03</b>Online</a>
@@ -102,7 +103,7 @@
       <div class="sp-copy">
         <div class="sp-num">01</div>
         <h2 class="sp-h2">Sales Team</h2>
-        <p class="sp-lede">One AI expert conversation agent, dual-mode ready.</p>
+        <p class="sp-lede">One conversation agent on the phones staff already carry, dual-mode ready.</p>
         <div class="sp-switch" role="tablist" aria-label="Mode">
           <button type="button" role="tab" data-m="0" aria-selected="true">Associate mode</button>
           <button type="button" role="tab" data-m="1" aria-selected="false">Customer mode</button>

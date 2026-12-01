@@ -16,11 +16,11 @@
     <div class="agct-hero">
       <span class="agct-kick">Contact</span>
       <h1 class="agct-h1">Let's <span>talk.</span></h1>
-      <p class="agct-sub">Tell us about your retail AI needs</p>
+      <p class="agct-sub">Retailers, AI platforms and partners: let’s connect AI to physical retail</p>
     </div>
     <div class="agct-chat" aria-hidden="true">
       <div class="agct-chat-top"><i></i><b>Agile</b><em>online</em></div>
-      <div class="agct-msg ai">Hi! Tell us about your retail AI needs.</div>
+      <div class="agct-msg ai">Hi! Are you a retailer, an AI platform or a partner? Tell us what you’d like to connect.</div>
       <div class="agct-msg me empty"><span class="t">Your message will appear here as you type.</span><small class="who"></small></div>
       <div class="agct-typing"><i></i><i></i><i></i></div>
       <div class="agct-msg ai done"></div>

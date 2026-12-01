@@ -18,6 +18,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const ICON_PHONE = '<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/>';
+  const ICON_AI = '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8z"/>';
   const ICON_STORE = '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9h18"/>';
   // Bridge geometry is computed from the real band + heading positions (in px), so the
   // nodes sit level with the heading and the arc clears the eyebrow at any width.
@@ -40,7 +41,7 @@
       <path class="agcr-arc-bg" d="${arc}"/>
       <path class="agcr-arc" pathLength="1" d="${arc}"/>
       <g class="agcr-pk">${[0, 1, 2].map((k) => `<circle r="4.5"><animateMotion dur="2.6s" begin="${k * 0.87}s" repeatCount="indefinite" path="${arc}"/></circle>`).join("")}</g>
-      ${node(x1, cy, ICON_PHONE, "Research online")}${node(x2, cy, ICON_STORE, "In-store purchase")}
+      ${node(x1, cy, ICON_AI, "AI agent intent")}${node(x2, cy, ICON_STORE, "In-store purchase")}
     </svg>`;
   }
   function placeBridge() {
@@ -57,6 +58,8 @@
 
   // ---------- display: the grey card becomes a dark "console" of industry tiles ----------
   const TILE_ICONS = {
+    diy: '<path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25a2.5 2.5 0 0 1-.73-1.77V7.12l-2.3-2.3A6 6 0 0 0 12.4 3H11l.92.82A6.18 6.18 0 0 1 14 8.43V10l2 2h1.44a2.5 2.5 0 0 1 1.77.73l1.25 1.25"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
     computers: '<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>',
     electronics: '<rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/>',
     fmcg: '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
@@ -64,7 +67,7 @@
   };
   const iconFor = (label) => {
     const l = label.toLowerCase();
-    const k = l.startsWith("computer") ? "computers" : l.startsWith("electronic") ? "electronics" : l.startsWith("fmcg") ? "fmcg" : l.startsWith("furniture") ? "furniture" : "computers";
+    const k = l.startsWith("diy") ? "diy" : l.startsWith("home") ? "home" : l.startsWith("grocery") ? "fmcg" : l.startsWith("computer") ? "computers" : l.startsWith("electronic") ? "electronics" : l.startsWith("fmcg") ? "fmcg" : l.startsWith("furniture") ? "furniture" : "computers";
     return `<svg class="agcr-tile-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TILE_ICONS[k]}</svg>`;
   };
   function styleTiles(sec, card, rows) {
@@ -162,7 +165,7 @@
 
   function ensure() {
     if (location.pathname !== "/" && location.pathname !== "/index.html") { S = null; return; }
-    const h = [...document.querySelectorAll("main section h2")].find((e) => e.textContent.trim() === "Connected retail");
+    const h = [...document.querySelectorAll("main section h2")].find((e) => e.textContent.trim() === "Win one vertical deeply, then replicate");
     const sec = h && h.closest("section");
     if (!sec || (S && S.sec === sec)) return;
     if (sec.dataset.agcr) return;

@@ -25,7 +25,7 @@
 .hw-mini a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; display: inline-flex; align-items: baseline; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.2); transition: border-color .25s, color .25s; }
 .hw-mini a b { font-size: 12px; color: var(--g); letter-spacing: .1em; }
 .hw-mini a:hover { color: var(--g); border-color: var(--g); }
-.hw-strips { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; height: min(66vh, 580px); padding-top: 62px; }
+.hw-strips { position: relative; display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; height: min(66vh, 580px); padding-top: 62px; }
 .hw-strip { position: relative; display: flex; flex-direction: column; will-change: transform; }
 .hw-slice { flex: 1; border-radius: 12px; background-color: #2b3038; background-repeat: no-repeat; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
 .hw-strip span { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: rgba(255,255,255,.55); text-align: center; }
@@ -85,7 +85,7 @@
 
 /* ribbon */
 .hw-ribbon { width: 100%; }
-.hw-days { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); border-top: 2px solid var(--line); }
+.hw-days { position: relative; display: grid; grid-template-columns: repeat(9, 1fr); border-top: 2px solid var(--line); }
 .hw-fill { position: absolute; left: 0; top: -2px; height: 2px; width: 0; background: var(--g); }
 .hw-cell { position: relative; padding-top: 12px; font-size: 13px; font-weight: 600; color: #a3acb6; transition: color .3s; }
 .hw-cell::before { content: ""; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: #f5f6f4; border: 2px solid var(--line); transition: border-color .3s, background .3s; }
@@ -94,7 +94,7 @@
 .hw-flag { position: absolute; right: 8px; top: -34px; width: 2px; height: 26px; background: var(--ink); opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1.4); }
 .hw-flag::after { content: ""; position: absolute; left: 2px; top: 0; border-left: 14px solid var(--g); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
 .hw-flag.on { opacity: 1; transform: none; }
-.hw-labels { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.hw-labels { display: grid; grid-template-columns: repeat(9, 1fr); margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
 
 /* details */
 .hw-more { padding-top: 36px; padding-bottom: 80px; max-width: 900px; }
@@ -146,3 +146,7 @@
 @media (prefers-reduced-motion: reduce) {
   #ag-how *, #ag-how *::before, #ag-how *::after { animation: none !important; transition: none !important; }
 }
+
+/* Dec 2026: 9 strips/cells (levels × data items); labels are words, not "Day N" */
+.hw-strip span { font-size: 11px; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) { .hw-strip span { font-size: 8.5px; } .hw-cell span { display: block; font-size: 9px; overflow: hidden; text-overflow: ellipsis; } }
