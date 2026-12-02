@@ -111,6 +111,8 @@
 }
 .sp-project strong { font-size: clamp(17px, 1.5vw, 22px); }
 .sp-project span { color: #4d6755; font-size: 13px; }
+.sp-partner-name { display: inline-flex; align-items: center; gap: 8px; }
+.sp-tiv-taam-logo { display: block; width: 82px; height: auto; flex-shrink: 0; }
 .sp-scene {
   position: relative;
   isolation: isolate;
@@ -175,6 +177,7 @@
   font-size: 14px;
 }
 .sp-device-header span { color: #376b4a; font-size: 12px; font-weight: 750; }
+.sp-device-header .sp-tiv-taam-logo { width: 48px; }
 .sp-tabs {
   display: flex;
   gap: 3px;

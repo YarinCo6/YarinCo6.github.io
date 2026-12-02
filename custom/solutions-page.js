@@ -2,7 +2,8 @@ import { mountRetailPage } from "./retail-page.js";
 import { talkLink } from "./talk-button.js";
 
 const recipePhoto = "/assets/journey/grocery/ginger-soy-stir-fry.jpg";
-const projectPhoto = "/assets/journey/shelf-workbench.jpg";
+const projectPhoto = "/assets/solutions-diy-shelf.jpg";
+const tivTaamLogo = `<img class="sp-tiv-taam-logo" src="/assets/logo-tivtaam-LRmzJqyL.png" alt="" width="738" height="250" loading="lazy" decoding="async">`;
 
 function itemList(items) {
   return `<ul class="sp-device-list" role="list">${items.map(([name, amount]) => `
@@ -24,7 +25,7 @@ const groceryScreens = [
 const diyScreens = [
   { label: "Request", body: `
     <p class="sp-message">“I want to put up a shelf.”</p>
-    <img class="sp-device-photo" src="${projectPhoto}" alt="An oak shelf board, brackets and screws" width="1050" height="700" loading="lazy" decoding="async">
+    <img class="sp-device-photo" src="${projectPhoto}" alt="A finished oak shelf mounted on a living-room wall" width="1050" height="700" loading="lazy" decoding="async">
     <h3>A plan for your shelf</h3>
     <p class="sp-device-meta">Choose the board, supports and fixings for the wall.</p>` },
   { label: "Kit", body: `
@@ -41,10 +42,10 @@ const diyScreens = [
     <p class="sp-aisle"><strong>Aisle 8 · Bay 2</strong><span>Shelf brackets</span></p>` },
 ];
 
-function phone(id, project, screens) {
+function phone(id, project, screens, logo = "") {
   return `<div class="sp-device">
     <div class="sp-screen">
-      <div class="sp-device-header"><strong>${project}</strong><span>Agile</span></div>
+      <div class="sp-device-header"><strong class="sp-partner-name">${logo}${project}</strong><span>Agile</span></div>
       <div class="sp-tabs" role="tablist" aria-label="${project} demo">
         ${screens.map(({ label }, index) => `<button type="button" role="tab" id="${id}-tab-${index}" aria-controls="${id}-panel-${index}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${label}</button>`).join("")}
       </div>
@@ -70,11 +71,11 @@ const content = `
         <p class="sp-kicker">Grocery</p>
         <h2 id="sp-grocery-title">From an Asian recipe to a full basket.</h2>
         <p>Help shoppers decide what to cook and find every ingredient in your local assortment. The recipe gives relevant brands a place in the shopping list while the shopper is choosing what to buy.</p>
-        <p class="sp-project"><strong>Tiv Taam</strong><span>Project preview</span></p>
+        <p class="sp-project"><strong class="sp-partner-name">${tivTaamLogo}TIV TAAM</strong><span>Project preview</span></p>
       </div>
       <div class="sp-scene">
         <img class="sp-scene-photo" src="${recipePhoto}" alt="" width="1050" height="700" loading="lazy" decoding="async">
-        ${phone("grocery", "Tiv Taam", groceryScreens)}
+        ${phone("grocery", "TIV TAAM", groceryScreens, tivTaamLogo)}
       </div>
     </div>
   </section>

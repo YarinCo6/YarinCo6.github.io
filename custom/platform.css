@@ -127,6 +127,8 @@
 
 /* DIY project */
 .pl-why { overflow: clip; background: #f3f0e6; }
+.pl-partnership { background: #292a2e; }
+.pl-partnership img { display: block; width: min(100%, 1600px); height: auto; margin-inline: auto; }
 .pl-why .pl-eyebrow { color: #35634b; }
 @media (min-width: 901px) {
   .pl-why .pl-split { grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); }

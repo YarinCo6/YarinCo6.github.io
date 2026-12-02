@@ -16,14 +16,12 @@ mountRetailPage({
       <div class="sp-wrap sp-chapter-grid">
         <div class="sp-copy">
           <p class="sp-kicker">Grocery · Project preview</p>
-          <h2 id="cs-tiv-taam">Tiv Taam</h2>
-          <p>The planned recipe experience begins with an Asian dish. It turns the recipe into a list of ingredients matched to Tiv Taam’s assortment and local stock.</p>
+          <h2 class="cs-partner" id="cs-tiv-taam">TIV TAAM <img class="sp-tiv-taam-logo" src="/assets/logo-tivtaam-LRmzJqyL.png" alt="" width="738" height="250" loading="lazy" decoding="async"></h2>
+          <p>The planned recipe experience begins with an Asian dish. It turns the recipe into a list of ingredients matched to TIV TAAM’s assortment and local stock.</p>
           <p class="cs-detail">The list also gives relevant brands a place to reach shoppers as they choose ingredients.</p>
-          <a class="cs-link" href="/solutions#grocery" data-retail-link>Explore the Grocery demo</a>
         </div>
         <figure class="cs-photo">
-          <img src="/assets/journey/grocery/retail-media-basket.jpg" alt="A shopping basket with rice noodles, snap peas and peppers" width="1050" height="700" loading="lazy" decoding="async">
-          <span class="cs-basket-sauce"><img src="/assets/journey/grocery/soy-sauce.png" alt="Soy sauce" width="192" height="192" loading="lazy" decoding="async"></span>
+          <img src="/assets/case-tiv-taam-prep.jpg" alt="Fresh ingredients being prepared for a ginger noodle dish" width="1050" height="700" loading="lazy" decoding="async">
           <figcaption>From a recipe to the ingredients for dinner.</figcaption>
         </figure>
       </div>
@@ -39,7 +37,7 @@ mountRetailPage({
           <a class="cs-link" href="/solutions#diy" data-retail-link>Explore the DIY demo</a>
         </div>
         <figure class="cs-photo">
-          <img src="/assets/journey/shelf-workbench.jpg" alt="A shelf board, two metal brackets and screws arranged on a workbench" width="1050" height="700" loading="lazy" decoding="async">
+          <img src="/assets/case-ace-aisle.jpg" alt="An illustrative hardware store aisle with shelves of brackets and fasteners" width="1050" height="700" loading="lazy" decoding="async">
           <figcaption class="cs-aisle-note"><small>Example pick location</small><strong>Aisle 8 · Bay 2</strong><span>Shelf brackets</span></figcaption>
         </figure>
       </div>

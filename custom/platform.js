@@ -72,6 +72,11 @@
     </figure>
   </div></section>`;
 
+  const partnership = `<section class="pl-partnership" id="tiv-taam-announcement">
+    <img src="/assets/agile-tiv-taam-partnership.png" width="1600" height="837" loading="lazy" decoding="async"
+      alt="Agile and Tiv Taam partnership expansion. From intent to full basket. Expanding our partnership with Tiv Taam.">
+  </section>`;
+
   // ---------- reveal ----------
   let io = null;
   function reveal(root) {
@@ -99,7 +104,8 @@
       if (h.textContent.trim() === "Win one vertical deeply, then replicate") h.closest("section").style.display = "none";
     });
     const layer = insert(document.getElementById("ag-scale"), blockB(), "pl-layer");
-    insert(layer, blockC(), "pl-why");
+    const why = insert(layer, blockC(), "pl-why");
+    insert(why, partnership, "tiv-taam-announcement");
   }
   let t = 0;
   new MutationObserver(() => { clearTimeout(t); t = setTimeout(ensure, 80); }).observe(document.documentElement, { childList: true, subtree: true });
