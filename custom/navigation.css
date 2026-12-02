@@ -1,3 +1,6 @@
 .ag-site-nav {
   background-color: transparent;
 }
+
+.ag-talk-button { background-color: #2b6d50; }
+.ag-talk-button:hover { background-color: #347a58; }

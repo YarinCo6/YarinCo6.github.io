@@ -28,7 +28,7 @@ import { getReloadPosition } from "./scroll-position.js";
   const PH = { drip: "drip", bench: "bench", wall: "wall", aisle: "aisle", bay: "bay", pay: "pay", faucet: "faucet", wrench: "wrench", tools: "tools" };
   const ASK = "I want to fix a leaky faucet";
   const STEPS = [
-    { t: "AI Search & Intent", d: "It starts with a problem, in the shopper’s own words.", e: "Project Intelligence", app: "AI assistant", bg: PH.drip, pos: "60% 50%" },
+    { t: "AI Search & Intent", d: "It starts with a problem, in the shopper’s own words.", e: "Project Intelligence", app: "AI assistant", bg: PH.drip, pos: "60% 55%", wideShot: true },
     { t: "Smart Guidance & Project Plan", d: "A step-by-step plan and exactly what it takes.", e: "Project Intelligence", app: "Project plan", bg: PH.bench, pos: "50% 50%" },
     { t: "Personalized Recommendations", d: "The right parts, from this retailer’s live catalog.", e: "Product & Basket Intelligence", app: "Recommended for you", bg: PH.wall, pos: "50% 40%" },
     { t: "Find the Nearest Store", d: "In stock, at the right price, 2.3 km away.", e: "Inventory & Pricing Intelligence", app: "Nearest store", bg: PH.aisle, pos: "50% 50%" },
@@ -41,7 +41,7 @@ import { getReloadPosition } from "./scroll-position.js";
     { n: "Pliers & driver set", p: "$22", img: PH.tools, detail: "★ 4.6" },
   ];
   const DIY = {
-    photo: U, label: "Your shopper’s journey · powered by Agile", steps: STEPS, products: PRODUCTS,
+    photo: U, steps: STEPS, products: PRODUCTS,
     ask: ASK, greeting: "What are you working on?",
     reply: "Easy fix. I’ll build your plan, the parts and where to get them today.",
     plan: { img: PH.bench, caption: "~45 min · Easy", instructions: ["Shut off the water", "Remove the old faucet", "Install and seal the new one", "Turn on and test"] },
@@ -56,13 +56,12 @@ import { getReloadPosition } from "./scroll-position.js";
   ];
   const GROCERY = {
     photo: (name) => `/assets/journey/grocery/${name}.jpg`,
-    label: "Grocery journey · powered by Agile",
     steps: [
       { t: "What’s for dinner?", d: "A shopper asks for spaghetti bolognese and everything they need to make it.", app: "AI sous-chef", bg: "dinner", pos: "50% 52%" },
       { t: "A recipe and a plan", d: "The assistant suggests a 30-minute recipe and a shopping list.", app: "Recipe plan", bg: "prep", pos: "50% 50%" },
-      { t: "From recipe to full basket", d: "Agile matches every ingredient to a product in the retailer’s catalog.", app: "Recipe basket", bg: "basket", pos: "44% 51%" },
+      { t: "From recipe to full basket", d: "Agile matches every ingredient to a product in the retailer’s catalog.", singleLine: true, app: "Recipe basket", bg: "basket", pos: "44% 51%" },
       { t: "Find it in stock nearby", d: "All three ingredients are available at one store, 1.2 km away.", app: "Nearest store", bg: "market", pos: "53% 50%" },
-      { t: "Straight to the right aisle", d: "Find the tomato sauce on the exact shelf.", app: "In store", bg: "pasta-aisle", pos: "40% 50%" },
+      { t: "Straight to the right aisle", d: "Find the tomato sauce on the exact shelf.", singleLine: true, app: "In store", bg: "pasta-aisle", pos: "40% 50%" },
       { t: "Dinner is sorted", d: "The shopper checks out with everything for dinner.", app: "Checkout", bg: "checkout", pos: "49% 54%" },
     ],
     products: GROCERY_PRODUCTS,
@@ -169,13 +168,12 @@ import { getReloadPosition } from "./scroll-position.js";
   const track = (journey) => `
     <div class="jr-stage jr-journey">
       <div class="jr-environment" aria-hidden="true">
-        <div class="jr-bgs">${journey.steps.map((s, i) => `<div class="jr-bg b${i}${i === 0 ? " on" : ""}" ${background(journey, s.bg, s.pos)}></div>`).join("")}</div>
+        <div class="jr-bgs">${journey.steps.map((s, i) => `<div class="jr-bg b${i}${s.wideShot ? " jr-faucet-bg" : ""}${i === 0 ? " on" : ""}" ${background(journey, s.bg, s.pos)}></div>`).join("")}</div>
         <div class="jr-shade"></div>
       </div>
       <div class="ag-wrap jr-in">
         <div class="jr-copy">
-          <span class="jr-kick">${journey.label}</span>
-          <div class="jr-steps">${journey.steps.map((s, i) => `<div class="jr-step${i === 0 ? " on" : ""}"><h2 class="jr-h">${s.t}</h2><p>${s.d}</p></div>`).join("")}</div>
+          <div class="jr-steps">${journey.steps.map((s, i) => `<div class="jr-step${i === 0 ? " on" : ""}"><h2 class="jr-h">${s.t}</h2><p${s.singleLine ? ' class="jr-single-line"' : ""}>${s.d}</p></div>`).join("")}</div>
         </div>
         <div class="jr-phone-wrap" data-s="0">
           ${journey.products.map((x, i) => `<div class="jr-fly f${i}"><img src="${journey.photo(x.img)}" alt=""><span>${x.p}</span></div>`).join("")}
@@ -268,6 +266,27 @@ import { getReloadPosition } from "./scroll-position.js";
     journey.stepPhotos[step]?.forEach(loadPhoto);
   }
 
+  function fitJourneyText(experience) {
+    const canvas = document.createElement("canvas").getContext("2d");
+    if (!canvas) return;
+    const lines = [...experience.querySelectorAll(".aj-panel h2, .jr-h, .jr-single-line")];
+    const measure = () => {
+      if (!experience.isConnected) return;
+      const fits = lines.map((line) => {
+        const style = getComputedStyle(line);
+        const text = line.textContent.trim();
+        const tracking = 100 * (parseFloat(style.letterSpacing) || 0) / parseFloat(style.fontSize);
+        canvas.font = `${style.fontWeight} 100px ${style.fontFamily}`;
+        const measured = canvas.measureText(text).width + tracking * Array.from(text).length;
+        return `${(9950 / measured).toFixed(3)}cqi`;
+      });
+      lines.forEach((line, index) => line.style.setProperty("--aj-line-fit", fits[index]));
+    };
+    measure();
+    const heading = getComputedStyle(lines[0]);
+    document.fonts.load(`${heading.fontWeight} 100px ${heading.fontFamily}`).then(measure, () => {});
+  }
+
   function mount(hero) {
     const reloadPosition = getReloadPosition();
     const stage = hero.querySelector(".ah-stage");
@@ -320,6 +339,7 @@ import { getReloadPosition } from "./scroll-position.js";
         }
       },
     });
+    fitJourneyText(experience);
     if (io) io.disconnect();
     io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ag-in"); io.unobserve(e.target); } }), { threshold: 0.15 });
     host.querySelectorAll(".ag-rv").forEach((el) => io.observe(el));
@@ -335,10 +355,12 @@ import { getReloadPosition } from "./scroll-position.js";
     const frame = seg(progress, 0.02, 0.97) * journey.steps.length;
     const step = Math.min(journey.steps.length - 1, Math.floor(frame));
     journey.track.classList.toggle("jr-in-view", inView);
-    if (!reduced && inView && progress > 0) {
-      const scale = (1.14 - 0.1 * clamp(frame - step)).toFixed(4);
-      const transform = `scale(${scale})`;
-      if (journey.bgs[step].style.transform !== transform) journey.bgs[step].style.transform = transform;
+    if (!reduced && inView) {
+      const bg = journey.bgs[step];
+      const stepProgress = clamp(frame - step);
+      const scale = bg.classList.contains("jr-faucet-bg") ? 1 + .04 * stepProgress : 1.14 - .1 * stepProgress;
+      const transform = `scale(${scale.toFixed(4)})`;
+      if (bg.style.transform !== transform) bg.style.transform = transform;
     }
     if (step === journey.last) return;
     journey.last = step;

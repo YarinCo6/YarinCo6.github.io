@@ -161,6 +161,13 @@
   text-wrap: balance;
 }
 
+.ah-brand-logo {
+  display: inline-block;
+  width: auto;
+  height: 1.26em;
+  vertical-align: -.29em;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .ah-ready .ah-copy h1, .ah-ready .ah-copy p { animation: ah-enter .68s cubic-bezier(.2,.7,.2,1) both; }
   .ah-ready .ah-copy p { animation-delay: .10s; }

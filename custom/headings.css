@@ -1,0 +1,9 @@
+@font-face {
+  font-family: Poppins;
+  src: url("/assets/poppins-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+#root :is(h1, h2) { font-family: Poppins, Inter, sans-serif; }
