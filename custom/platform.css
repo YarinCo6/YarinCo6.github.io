@@ -127,8 +127,6 @@
 
 /* DIY project */
 .pl-why { overflow: clip; background: #f3f0e6; }
-.pl-partnership { background: #292a2e; }
-.pl-partnership img { display: block; width: min(100%, 1600px); height: auto; margin-inline: auto; }
 .pl-why .pl-eyebrow { color: #35634b; }
 @media (min-width: 901px) {
   .pl-why .pl-split { grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); }
@@ -258,3 +256,49 @@ main > section:first-of-type h1 { font-size: clamp(36px, 5.2vw, 76px); text-wrap
 .pl .pl-more { margin-top: 26px; font-size: 16px; }
 .pl.dark .pl-more { color: hsl(150 50% 66%); }
 .pl-dd > .pl-sub:first-child { margin-top: 6px; }
+
+.pl-companies {
+  padding: clamp(46px, 6.5vw, 84px) 0;
+  background: #f5f8f3;
+  color: #23382c;
+  text-align: center;
+}
+.pl-companies h2 { margin: 0; font-size: clamp(22px, 3.2vw, 38px); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+.pl-company-track {
+  position: relative;
+  height: clamp(130px, 18vw, 204px);
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  perspective: 640px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  list-style: none;
+}
+.pl-company-track.is-dragging { cursor: grabbing; }
+@media (pointer: fine) { .pl-company-track:not(.is-dragging) { cursor: grab; } }
+.pl-company-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: min(32%, 192px);
+  height: clamp(58px, 9vw, 105px);
+  opacity: var(--pl-orbit-opacity, 1);
+  transform: translate(-50%, -50%) translate3d(var(--pl-orbit-x, 0px), var(--pl-orbit-y, 0px), var(--pl-orbit-z, 0px));
+}
+.pl-company-logo img {
+  width: min(100%, 170px);
+  height: 100%;
+  object-fit: contain;
+}
+.pl-company-logo img[width="800"] { width: 100%; }
+.pl-company-controls { display: flex; justify-content: center; }
+.pl-company-controls button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.pl-company-controls button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #80988b; transition: background .2s, transform .2s; }
+.pl-company-controls button:hover::before, .pl-company-controls button[aria-current="true"]::before { background: #2b6d50; transform: scale(1.35); }
+.pl-company-track:focus-visible, .pl-company-controls button:focus-visible { outline: 2px solid #2b6d50; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .pl-company-controls button::before { transition: none; }
+}

@@ -1,97 +1,138 @@
 import { mountRetailPage } from "./retail-page.js";
 import { talkLink } from "./talk-button.js";
 
-const recipePhoto = "/assets/journey/grocery/ginger-soy-stir-fry.jpg";
-const projectPhoto = "/assets/solutions-diy-shelf.jpg";
-const tivTaamLogo = `<img class="sp-tiv-taam-logo" src="/assets/logo-tivtaam-LRmzJqyL.png" alt="" width="738" height="250" loading="lazy" decoding="async">`;
-
-function itemList(items) {
-  return `<ul class="sp-device-list" role="list">${items.map(([name, amount]) => `
-    <li><strong>${name}</strong><span>${amount}</span></li>`).join("")}</ul>`;
-}
-
-const groceryScreens = [
-  { label: "Recipe", body: `
-    <p class="sp-message">“What can I make for an Asian-inspired dinner for four?”</p>
-    <img class="sp-device-photo" src="${recipePhoto}" alt="Ginger-soy noodles with snap peas and red peppers" width="1050" height="700" loading="lazy" decoding="async">
-    <h3>Ginger-soy noodle stir-fry</h3>
-    <p class="sp-device-meta">Serves 4 · 25 min</p>` },
-  { label: "Basket", body: `
-    <h3>Ingredients for four</h3>
-    <p class="sp-stock">Available at the example branch</p>
-    ${itemList([["Rice noodles", "250 g"], ["Stir-fry vegetables", "500 g"], ["Soy sauce", "1 bottle"], ["Fresh ginger", "1 piece"]])}` },
-];
-
-const diyScreens = [
-  { label: "Request", body: `
-    <p class="sp-message">“I want to put up a shelf.”</p>
-    <img class="sp-device-photo" src="${projectPhoto}" alt="A finished oak shelf mounted on a living-room wall" width="1050" height="700" loading="lazy" decoding="async">
-    <h3>A plan for your shelf</h3>
-    <p class="sp-device-meta">Choose the board, supports and fixings for the wall.</p>` },
-  { label: "Kit", body: `
-    <h3>Your shelf kit</h3>
-    <p class="sp-stock">Available at the example branch</p>
-    ${itemList([["Oak shelf board", "1"], ["Shelf brackets", "2"], ["Screws and wall plugs", "1 pack"]])}` },
-  { label: "In store", body: `
-    <h3>Find your brackets</h3>
-    <p class="sp-device-meta">Example store route</p>
-    <div class="sp-store-map" aria-hidden="true">
-      <span class="sp-map-aisles"></span>
-      <span class="sp-map-route"></span>
-    </div>
-    <p class="sp-aisle"><strong>Aisle 8 · Bay 2</strong><span>Shelf brackets</span></p>` },
-];
-
-function phone(id, project, screens, logo = "") {
-  return `<div class="sp-device">
+const appPreview = `<figure class="sol-visual sol-visual-app" aria-label="An example of shopping guidance in a retailer’s app">
+  <div class="sp-device">
     <div class="sp-screen">
-      <div class="sp-device-header"><strong class="sp-partner-name">${logo}${project}</strong><span>Agile</span></div>
-      <div class="sp-tabs" role="tablist" aria-label="${project} demo">
-        ${screens.map(({ label }, index) => `<button type="button" role="tab" id="${id}-tab-${index}" aria-controls="${id}-panel-${index}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${label}</button>`).join("")}
-      </div>
-      <div class="sp-panels">
-        ${screens.map(({ body }, index) => `<div class="sp-panel" role="tabpanel" id="${id}-panel-${index}" aria-labelledby="${id}-tab-${index}" tabindex="0"${index === 0 ? "" : " hidden"}>${body}</div>`).join("")}
+      <div class="sp-device-header"><strong>Your store</strong><span>Member app</span></div>
+      <div class="sol-phone-content">
+        <p class="sp-message">I want to put up a shelf.</p>
+        <h3>Your shelf kit</h3>
+        <p class="sol-phone-stock">Available at your branch</p>
+        <ul class="sp-device-list">
+          <li><strong>Shelf board</strong><span>Aisle 5</span></li>
+          <li><strong>Wall brackets</strong><span>Aisle 8</span></li>
+          <li><strong>Screws and wall plugs</strong><span>Aisle 8</span></li>
+        </ul>
       </div>
     </div>
-  </div>`;
-}
+  </div>
+</figure>`;
+
+const mobilePreview = `<figure class="sol-visual sol-visual-phone" aria-label="An example of the shopping assistant in a mobile browser">
+  <div class="sp-device">
+    <div class="sp-screen">
+      <div class="sp-device-header"><strong>Shopping assistant</strong><span>Mobile web</span></div>
+      <div class="sol-phone-content">
+        <h3>What are you shopping for?</h3>
+        <p class="sol-phone-input">Text <span>·</span> Voice <span>·</span> Photo</p>
+        <p class="sp-message">I’m making tacos for four.</p>
+        <p class="sol-phone-reply">Here’s what you’ll need, matched to your local store.</p>
+        <ul class="sp-device-list">
+          <li><strong>Corn tortillas</strong><span>Aisle 3</span></li>
+          <li><strong>Black beans</strong><span>Aisle 4</span></li>
+          <li><strong>Tomato salsa</strong><span>Aisle 4</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</figure>`;
+
+const TOUCHPOINTS = [
+  {
+    id: "barcode",
+    label: "In-store barcode",
+    title: "Scan in store. Start on your phone.",
+    description: "A shopper scans a barcode on store signage and opens a shopping assistant for that branch. From there, they can describe what they need, build a basket and find the items in store.",
+    visual: `<figure class="sol-visual sol-visual-image">
+      <img src="/assets/solutions-barcode-scan.jpg" width="1100" height="825" alt="A shopper using a phone to scan a barcode on store signage" decoding="async">
+    </figure>`,
+  },
+  {
+    id: "retailer-app",
+    label: "Retailer’s app",
+    title: "Shopping guidance inside your app.",
+    description: "Add intent search, recommendations and complete baskets to the loyalty app your shoppers already use. The experience can draw on branch stock, current prices and relevant member offers.",
+    visual: appPreview,
+  },
+  {
+    id: "shopper-phone",
+    label: "Shopper’s phone",
+    title: "Start in a mobile browser.",
+    description: "At home or in store, shoppers can open the assistant on their phone and start with text, voice or a photo. They can take the resulting basket into the store with them.",
+    visual: mobilePreview,
+  },
+  {
+    id: "interactive-screen",
+    label: "Interactive screen",
+    title: "In-store help at the point of choice.",
+    description: "On an interactive store screen, shoppers can describe what they need, compare products and see where to find the right items. Recommendations use the retailer’s catalog and branch availability.",
+    visual: `<figure class="sol-visual sol-visual-image sol-visual-kiosk">
+      <img src="/assets/solutions-kiosk-Cryjb-v-.png" width="1536" height="1024" alt="An interactive product discovery screen on the floor of an electronics store" loading="lazy" decoding="async">
+    </figure>`,
+  },
+];
 
 const content = `
-  <section class="sp-hero" aria-labelledby="sp-title">
-    <div class="sp-wrap sp-opening">
+  <section class="sp-hero sol-hero" aria-labelledby="sp-title">
+    <div class="sp-wrap">
       <p class="sp-kicker">Solutions for retailers</p>
-      <h1 id="sp-title">Build the basket around <em>shopper intent.</em></h1>
-      <p class="sp-intro">Agile turns a request in text, voice or a photo into a full basket based on your catalog, pricing and local stock. Give relevant brands a place in the shopping list with Agile’s retail media platform.</p>
+      <h1 id="sp-title">One platform. <em>Four ways to shop.</em></h1>
+      <p class="sp-intro">Turn what shoppers want to do into a full basket across the channels they already use, with your catalog, prices and local stock.</p>
     </div>
   </section>
 
-  <section id="grocery" class="sp-chapter sp-grocery" aria-labelledby="sp-grocery-title">
-    <div class="sp-wrap sp-chapter-grid">
-      <div class="sp-copy">
-        <p class="sp-kicker">Grocery</p>
-        <h2 id="sp-grocery-title">From an Asian recipe to a full basket.</h2>
-        <p>Help shoppers decide what to cook and find every ingredient in your local assortment. The recipe gives relevant brands a place in the shopping list while the shopper is choosing what to buy.</p>
-        <p class="sp-project"><strong class="sp-partner-name">${tivTaamLogo}TIV TAAM</strong><span>Project preview</span></p>
+  <section id="touchpoints" class="sp-chapter sol-touchpoints" aria-label="Shopping touchpoints">
+    <div class="sp-wrap">
+      <div class="sol-tabs" role="tablist" aria-label="Explore a touchpoint">
+        ${TOUCHPOINTS.map(({ id, label }, index) => `
+          <button type="button" role="tab" id="sol-tab-${id}" data-touchpoint="${id}" aria-controls="sol-panel-${id}"
+            aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${label}</button>`).join("")}
       </div>
-      <div class="sp-scene">
-        <img class="sp-scene-photo" src="${recipePhoto}" alt="" width="1050" height="700" loading="lazy" decoding="async">
-        ${phone("grocery", "TIV TAAM", groceryScreens, tivTaamLogo)}
-      </div>
+      ${TOUCHPOINTS.map(({ id, title, description, visual }, index) => `
+        <div class="sol-touch-panel" role="tabpanel" id="sol-panel-${id}" aria-labelledby="sol-tab-${id}" tabindex="0"${index === 0 ? "" : " hidden"}>
+          <div class="sp-copy">
+            <h2>${title}</h2>
+            <p>${description}</p>
+          </div>
+          ${visual}
+        </div>`).join("")}
     </div>
   </section>
 
-  <section id="diy" class="sp-chapter sp-diy" aria-labelledby="sp-diy-title">
+  <section id="agile-brain" class="sp-chapter sol-brain" aria-labelledby="sol-brain-title">
+    <div class="sp-wrap">
+      <div class="sp-copy sol-brain-copy">
+        <p class="sp-kicker">Agile Brain</p>
+        <h2 id="sol-brain-title">The intelligence behind every touchpoint.</h2>
+        <p>Agile understands what the shopper is trying to do and matches it against your assortment, prices, inventory and store locations. The same logic serves the phone, the app and the store screen.</p>
+      </div>
+      <ol class="sol-flow" role="list">
+        <li><strong>Shopper intent</strong><span>A request in text, voice or a photo</span></li>
+        <li class="sol-flow-core"><strong>Match to your store</strong><span>Catalog, pricing and local stock</span></li>
+        <li><strong>A full basket</strong><span>Products, relevant offers and shelf locations</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="retail-media" class="sp-chapter sol-media" aria-labelledby="sol-media-title">
     <div class="sp-wrap sp-chapter-grid">
       <div class="sp-copy">
-        <p class="sp-kicker">DIY</p>
-        <h2 id="sp-diy-title">From a home project to the right aisle.</h2>
-        <p>Turn a request or a photo into a plan and a basket of compatible parts. Check the kit against branch stock and guide the shopper to where each item is kept in store.</p>
-        <p class="sp-project"><strong>ACE</strong><span>Project preview</span></p>
+        <p class="sp-kicker">Retail Media</p>
+        <h2 id="sol-media-title">Reach shoppers <br><span>while they’re choosing.</span></h2>
+        <p>Brands can pay to feature relevant products and offers as shoppers build their baskets. The retailer can place those offers in its app, on store screens or in the mobile journey after a scan.</p>
       </div>
-      <div class="sp-scene">
-        <img class="sp-scene-photo" src="${projectPhoto}" alt="" width="1050" height="700" loading="lazy" decoding="async">
-        ${phone("diy", "ACE", diyScreens)}
-      </div>
+      <figure class="sol-offer" aria-label="Example of a brand offer in a recipe basket">
+        <div class="sol-receipt">
+          <h3>Taco night for four</h3>
+          <ul class="sol-receipt-items">
+            <li><span>Corn tortillas</span><span>1 pack</span></li>
+            <li><span>Black beans</span><span>2 cans</span></li>
+            <li class="sol-offer-row"><strong>Tomato salsa</strong><span>Brand offer</span></li>
+            <li><span>Fresh limes</span><span>2 pcs</span></li>
+          </ul>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -102,11 +143,15 @@ const content = `
     </div>
   </div>`;
 
-const previousAnchors = new Map([
-  ["#sales-team", "diy"],
-  ["#in-store-kiosk", "diy"],
-  ["#online", "grocery"],
+const touchpointLinks = new Map([
+  ...TOUCHPOINTS.map(({ id }) => [`#${id}`, id]),
+  ["#grocery", "shopper-phone"],
+  ["#diy", "retailer-app"],
+  ["#sales-team", "interactive-screen"],
+  ["#in-store-kiosk", "interactive-screen"],
+  ["#online", "shopper-phone"],
 ]);
+const anchors = new Map([...touchpointLinks.keys()].map((hash) => [hash, "touchpoints"]));
 
 function selectTab(tab) {
   for (const sibling of tab.parentElement.querySelectorAll('[role="tab"]')) {
@@ -117,8 +162,9 @@ function selectTab(tab) {
   }
 }
 
-function onClick(event) {
-  const tab = event.target.closest('[role="tab"]');
+function selectLinkedTouchpoint() {
+  const id = touchpointLinks.get(location.hash);
+  const tab = id && document.getElementById(`sol-tab-${id}`);
   if (tab) selectTab(tab);
 }
 
@@ -138,13 +184,19 @@ function onKeydown(event) {
   next.focus();
 }
 
+addEventListener("hashchange", selectLinkedTouchpoint);
+
 mountRetailPage({
   id: "ag-sol",
   title: "Solutions for Retailers | Agile",
   content,
-  anchors: previousAnchors,
+  anchors,
   onMount(host) {
-    host.addEventListener("click", onClick);
+    host.addEventListener("click", (event) => {
+      const tab = event.target.closest('[role="tab"]');
+      if (tab) selectTab(tab);
+    });
     host.addEventListener("keydown", onKeydown);
+    selectLinkedTouchpoint();
   },
 });

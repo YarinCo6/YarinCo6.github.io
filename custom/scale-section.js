@@ -15,6 +15,7 @@
 import { mountHeroIntro } from "./hero-intro.js";
 import { animateJourneySwitch, mountJourneyPicker } from "./journey-picker.js";
 import { getReloadPosition } from "./scroll-position.js";
+import { talkLink } from "./talk-button.js";
 
 (function () {
   "use strict";
@@ -74,10 +75,26 @@ import { getReloadPosition } from "./scroll-position.js";
     total: "$16.77", checkout: "38 sec",
   };
   const OUTCOMES = [
-    { t: "Intent-based commerce", d: "Shoppers ask for outcomes, in their own words", ic: "target", img: PH.drip, pos: "50% 45%" },
-    { t: "Personalized recommendations", d: "The right products for the project or recipe", ic: "user", img: PH.wall, pos: "50% 40%" },
-    { t: "Seamless online-to-store", d: "From a chat to the right shelf", ic: "store", img: PH.bay, pos: "25% 30%" },
-    { t: "Bigger baskets & loyalty", d: "Whole projects and meals in a single basket", ic: "chart", img: PH.bench, pos: "50% 50%" },
+    {
+      t: "Intent-based commerce", d: "Shoppers ask for outcomes, in their own words", img: PH.drip, pos: "50% 45%",
+      detail: "A shopper can describe what they want to make or fix. Agile turns a request like “I want to put up a shelf” into a project plan and a list of what they’ll need.",
+    },
+    {
+      t: "Personalized recommendations", d: "The right products for the project or recipe", img: PH.wall, pos: "50% 40%",
+      detail: "Agile matches ingredients or compatible parts to products in the retailer’s catalog. It uses branch stock and current prices to build a useful basket and surface offers that fit what the shopper is trying to do.",
+    },
+    {
+      t: "From LLM chat to the store", d: "From a chat to the right shelf", img: PH.bay, pos: "25% 30%",
+      detail: "Shoppers can start with a chat at home and pick up the journey in the retailer’s loyalty app. In store, the same basket shows what’s available at that branch and where to find it, down to the aisle and shelf.",
+    },
+    {
+      t: "Bigger baskets & loyalty", d: "Whole projects and meals in a single basket", img: PH.bench, pos: "50% 50%",
+      detail: "A pasta request can become the ingredients for a full meal. A shelf project can bring the board, brackets and fixings into one basket. Retailers can offer the same guidance in their loyalty app on future visits.",
+    },
+    {
+      t: "New Retail Media Stream", d: "Brand offers that fit the basket", img: "retail-media-shelf", pos: "74% 48%",
+      detail: "Once a shopper shares what they want to make or fix, brands can pay to feature a relevant product or offer. Retailers can show those offers in the basket, in their loyalty app or on in-store screens, creating a new source of revenue.",
+    },
   ];
   const DETAILS = [
     ["AI understands intent", "A shopper asks for a project, mission or solution in natural language. The LLM manages the conversation and the intent."],
@@ -195,18 +212,54 @@ import { getReloadPosition } from "./scroll-position.js";
   </section>
   <div id="ag-journey-picker" inert></div>`;
 
-  const resultHtml = () => `<div class="jr-end"><div class="ag-wrap">
+  const resultHtml = () => `<div class="jr-end" id="the-result"><div class="ag-wrap">
       <div class="jr-end-head ag-rv">
         <span class="jr-kick">The result</span>
         <h2 class="jr-end-h">A smarter, easier, more personalized <br><span>shopping experience</span></h2>
       </div>
-      <div class="jr-tiles ag-rv">${OUTCOMES.map((o) => `<div class="jr-tile"><div class="jr-tile-img" style="background-image:url('${U(o.img)}');background-position:${o.pos}"></div><div class="jr-tile-t"><b>${o.t}</b><span>${o.d}</span></div></div>`).join("")}</div>
-      <div class="jr-cta-row ag-rv"><a class="jr-cta" href="/contact">Bring it to your stores</a></div>
+      <div class="jr-tiles ag-rv">${OUTCOMES.map((o, i) => `
+        <button type="button" class="jr-tile" data-outcome="${i}" aria-haspopup="dialog" aria-controls="jr-outcome-dialog">
+          <span class="jr-tile-img" aria-hidden="true" style="background-image:url('${U(o.img)}');background-position:${o.pos}"></span>
+          <span class="jr-tile-open" aria-hidden="true">+</span>
+          <span class="jr-tile-t"><b>${o.t}</b><span>${o.d}</span></span>
+        </button>`).join("")}
+      </div>
+      <dialog class="jr-outcome-dialog" id="jr-outcome-dialog" aria-labelledby="jr-outcome-title" aria-describedby="jr-outcome-description">
+        <div class="jr-outcome-content">
+          <form method="dialog">
+            <button type="submit" class="jr-outcome-close" aria-label="Close" autofocus>×</button>
+          </form>
+          <h2 id="jr-outcome-title"></h2>
+          <p id="jr-outcome-description"></p>
+        </div>
+      </dialog>
+      <div class="jr-cta-row ag-rv">${talkLink("Bring it to your stores")}</div>
       <div class="jr-learn ag-rv">
         <span class="jr-learn-h">Learn more</span>
         <div class="jr-learn-row">${DETAILS.map(([t, b], i) => `<div class="jr-lc"><button type="button" class="jr-lc-btn" aria-expanded="false"><span class="jr-lc-logo" aria-hidden="true"></span><b>${t}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="jr-lc-panel"><div><p>${b}</p></div></div></div>`).join("")}</div>
       </div>
   </div></div>`;
+
+  function mountOutcomeDialog(result) {
+    const dialog = result.querySelector(".jr-outcome-dialog");
+    const title = dialog.querySelector("h2");
+    const description = dialog.querySelector("p");
+    let opener;
+
+    result.querySelector(".jr-tiles").addEventListener("click", (event) => {
+      const tile = event.target.closest("[data-outcome]");
+      if (!tile) return;
+      const outcome = OUTCOMES[tile.dataset.outcome];
+      title.textContent = outcome.t;
+      description.textContent = outcome.detail;
+      opener = tile;
+      dialog.showModal();
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+  }
 
   // ---------- no orphan words inside the phone ----------
   const GLUE = ".jr-hello b, .jr-bub, .jr-plan li, .jr-prod b, .jr-basket b, .jr-eta span, .jr-stock, .jr-ar span, .jr-find b, .jr-find span, .jr-ok-t, .jr-hero-img span, .jr-end-h, .jr-tile-t span, .jr-lc-panel p, .jr-step p";
@@ -231,6 +284,12 @@ import { getReloadPosition } from "./scroll-position.js";
   function followJourneyLink() {
     if (!scene?.hero.isConnected) return;
     const { hash } = location;
+    if (hash === "#the-result") {
+      requestAnimationFrame(() => {
+        if (location.hash === hash) host?.querySelector(hash)?.scrollIntoView({ behavior: "instant" });
+      });
+      return;
+    }
     const direct = hash === "#ag-grocery" || hash === "#ag-diy";
     if (direct) {
       selectJourney(hash.slice(4));
@@ -298,6 +357,7 @@ import { getReloadPosition } from "./scroll-position.js";
     stage.append(experience);
     hero.classList.add("ah-ready");
     host.innerHTML = resultHtml();
+    mountOutcomeDialog(host);
     noOrphans(experience);
     noOrphans(host);
     requestAnimationFrame(sizeLearn);
@@ -343,7 +403,7 @@ import { getReloadPosition } from "./scroll-position.js";
     if (io) io.disconnect();
     io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ag-in"); io.unobserve(e.target); } }), { threshold: 0.15 });
     host.querySelectorAll(".ag-rv").forEach((el) => io.observe(el));
-    host.querySelector(".jr-cta").addEventListener("click", (e) => {
+    host.querySelector(".jr-cta-row a").addEventListener("click", (e) => {
       // SPA navigation through the site's own router (React Router listens to popstate)
       e.preventDefault(); history.pushState({}, "", "/contact"); dispatchEvent(new PopStateEvent("popstate")); scrollTo(0, 0);
     });

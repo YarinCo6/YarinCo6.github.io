@@ -5,6 +5,6 @@ export const talkButton = {
   shineClass: "absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent",
 };
 
-export function talkLink() {
-  return `<a class="${talkButton.className}" href="/contact" data-retail-link><span class="${talkButton.labelClass}">${talkButton.label}</span><span class="${talkButton.shineClass}" aria-hidden="true"></span></a>`;
+export function talkLink(label = talkButton.label) {
+  return `<a class="${talkButton.className}" href="/contact" data-retail-link><span class="${talkButton.labelClass}">${label}</span><span class="${talkButton.shineClass}" aria-hidden="true"></span></a>`;
 }

@@ -2,5 +2,10 @@
   background-color: transparent;
 }
 
+.ag-site-nav a[href="https://platform.getagile.ai/auth/login"],
+.ag-site-nav div:has(> a[href="https://platform.getagile.ai/auth/login"]:only-child) {
+  display: none;
+}
+
 .ag-talk-button { background-color: #2b6d50; }
 .ag-talk-button:hover { background-color: #347a58; }
