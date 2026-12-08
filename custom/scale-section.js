@@ -13,7 +13,7 @@
  * (The earlier iPad-chat version is in git history.)
  */
 import { mountHeroIntro } from "./hero-intro.js";
-import { animateJourneySwitch, mountJourneyPicker } from "./journey-picker.js";
+import { mountJourneyPicker, neutralScreen } from "./journey-picker.js";
 import { getReloadPosition } from "./scroll-position.js";
 import { talkLink } from "./talk-button.js";
 
@@ -195,6 +195,7 @@ import { talkLink } from "./talk-button.js";
         <div class="jr-phone-wrap" data-s="0">
           ${journey.products.map((x, i) => `<div class="jr-fly f${i}"><img src="${journey.photo(x.img)}" alt=""><span>${x.p}</span></div>`).join("")}
           <div class="jr-phone"><div class="jr-screen">
+            ${neutralScreen}
             <div class="jr-bar"><span>9:41</span><i></i></div>
             <div class="jr-app">${journey.steps.map((s, i) => `<b class="${i === 0 ? "on" : ""}">${s.app}</b>`).join("")}</div>
             <div class="jr-view">${screens(journey).map((h, i) => `<div class="jr-pane${i === 0 ? " on" : ""}">${h}</div>`).join("")}</div>
@@ -277,7 +278,7 @@ import { talkLink } from "./talk-button.js";
 
   // ---------- mount / scroll ----------
   let host = null, sec = null, io = null, scene = null, selectJourney = null;
-  let stopJourneySwitch = null;
+  let switchTimer = 0;
   let scrollFrame = 0;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -351,7 +352,9 @@ import { talkLink } from "./talk-button.js";
     const stage = hero.querySelector(".ah-stage");
     mountHeroIntro(stage);
     const experience = document.createElement("div");
-    experience.className = "aj-experience";
+    // no slide while the scene is first set up (e.g. a reload in the middle of it)
+    experience.className = "aj-experience aj-mounting";
+    requestAnimationFrame(() => requestAnimationFrame(() => experience.classList.remove("aj-mounting")));
     experience.inert = true;
     experience.innerHTML = journeyHtml();
     stage.append(experience);
@@ -376,29 +379,24 @@ import { talkLink } from "./talk-button.js";
         environment: track.querySelector(".jr-environment"), last: -1, nextStepReady: false,
       };
     });
+    journeys.forEach((journey) => { journey.name = journey.section.id.slice(3); });
     const picker = experience.querySelector("#ag-journey-picker");
-    scene = { hero, stage, experience, picker, copy: stage.querySelector(".ah-copy"), active: null };
+    const initial = reloadPosition?.journey ?? { "#ag-diy": "diy", "#ag-grocery": "grocery" }[location.hash] ?? null;
+    scene = { hero, stage, experience, picker, journeys, copy: stage.querySelector(".ah-copy"), active: null, neutral: true };
     measureScene();
-    selectJourney = mountJourneyPicker(picker, {
-      initialJourney: reloadPosition?.journey ?? (location.hash === "#ag-diy" ? "diy" : "grocery"),
-      onJourneyChange(name, animate) {
-        const previous = scene.active;
-        const next = journeys.find(({ section }) => section.id === `ag-${name}`);
-        const activate = () => {
-          stopJourneySwitch?.();
-          stopJourneySwitch = null;
-          scene.active = next;
-          experience.dataset.journey = name;
-          journeys.forEach(({ section }) => { section.hidden = section !== next.section; });
-          tick(true);
-        };
-        if (animate && !motion.matches && previous && previous !== next) {
-          stopJourneySwitch = animateJourneySwitch(previous.section, next.section, picker, activate, () => { stopJourneySwitch = null; });
-        } else {
-          activate();
-        }
+    const showChoice = mountJourneyPicker(picker, {
+      onChoose(name) {
+        choose(name, true);
+        // jump to the first step: the stage is pinned, so only the scroll position changes
+        const start = scene.top + scene.openingLength + scene.pickerLength + 2;
+        if (scrollY < start) scrollTo({ top: start, behavior: "instant" });
+        tick(true);
       },
     });
+    scene.showChoice = showChoice;
+    showJourney(journeys.find(({ name }) => name === (initial ?? "grocery")));
+    if (initial) choose(initial, false); else setNeutral(false);
+    selectJourney = (name) => { choose(name, false); tick(true); };
     fitJourneyText(experience);
     if (io) io.disconnect();
     io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ag-in"); io.unobserve(e.target); } }), { threshold: 0.15 });
@@ -409,6 +407,48 @@ import { talkLink } from "./talk-button.js";
     });
     tick();
     if (!reloadPosition) followJourneyLink();
+  }
+
+  // ---------- picking a journey ----------
+  function showJourney(next) {
+    scene.active = next;
+    scene.journeys.forEach(({ section }) => { section.hidden = section !== next.section; });
+  }
+
+  // fades and the phone's slide run on CSS transitions while .aj-switching is on
+  function startSwitch() {
+    scene.experience.classList.add("aj-switching");
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(() => {
+      switchTimer = 0;
+      scene?.experience.classList.remove("aj-switching");
+      tick(true);
+    }, 1000);
+  }
+
+  function choose(name, animate) {
+    const next = scene.journeys.find((journey) => journey.name === name);
+    if (!next || (!scene.neutral && next === scene.active)) return;
+    if (animate) startSwitch();
+    if (next !== scene.active) {
+      // swap the scene while it still looks neutral (phone centered, no photo, no story)
+      for (const element of [next.environment, next.copy]) element.style.opacity = "0";
+      if (!scene.neutral) setNeutral(false);
+      showJourney(next);
+      next.wrap.getBoundingClientRect();
+    }
+    scene.neutral = false;
+    scene.experience.classList.remove("aj-neutral");
+    scene.experience.dataset.journey = name;
+    scene.showChoice(name);
+  }
+
+  function setNeutral(animate) {
+    if (animate) startSwitch();
+    scene.neutral = true;
+    scene.experience.classList.add("aj-neutral");
+    delete scene.experience.dataset.journey;
+    scene.showChoice(null);
   }
 
   function tickJourney(journey, progress, inView, reduced) {
@@ -455,20 +495,26 @@ import { talkLink } from "./talk-button.js";
 
   function tick(force = false) {
     if (!scene?.hero.isConnected || !scene.active) return;
-    const { stage, experience, picker, copy, active, openingLength, pickerLength, journeyLength, stacked, length } = scene;
+    const { stage, experience, picker, copy, openingLength, pickerLength, journeyLength, stacked, length } = scene;
     const distance = clamp(scrollY - scene.top, 0, length);
     if (!force && distance === scene.lastDistance) return;
+    const firstTick = scene.lastDistance === undefined;
     scene.lastDistance = distance;
     const opening = clamp(distance / openingLength);
     const choosing = clamp((distance - openingLength) / pickerLength);
+    // back above the picker: the phone returns to the middle; past it without a pick: the shown journey starts
+    if (!scene.neutral && distance < openingLength + pickerLength * .6) setNeutral(!firstTick && opening === 1);
+    else if (scene.neutral && choosing === 1) choose(scene.active.name, true);
+    const { neutral } = scene;
+    const active = scene.active;
     const progress = clamp((distance - openingLength - pickerLength) / journeyLength);
     const reduced = motion.matches;
     const openingOut = reduced ? Number(opening === 1) : ease(opening, .05, stacked ? .49 : .54);
-    const environmentIn = reduced ? openingOut : ease(opening, .36, .98);
+    const environmentIn = neutral ? 0 : reduced ? openingOut : ease(opening, .36, .98);
     const phoneIn = reduced ? openingOut : ease(opening, stacked ? .12 : .08, stacked ? .83 : .78);
-    const pickerOut = reduced ? Number(choosing === 1) : ease(choosing, .58, .97);
+    const pickerOut = neutral ? 0 : 1;
     const pickerIn = (reduced ? openingOut : ease(opening, stacked ? .43 : .48, .96)) * (1 - pickerOut);
-    const storyIn = reduced ? Number(choosing === 1) : ease(choosing, .63, 1);
+    const storyIn = neutral ? 0 : 1;
 
     setOpacity(copy, 1 - openingOut);
     setOpacity(active.environment, environmentIn);
@@ -488,7 +534,7 @@ import { talkLink } from "./talk-button.js";
 
     const phase = choosing === 1 ? "journey" : pickerIn > .25 ? "picker" : "opening";
     if (stage.dataset.phase !== phase) stage.dataset.phase = phase;
-    stage.classList.toggle("ah-opening-visible", environmentIn < 1);
+    stage.classList.toggle("ah-opening-visible", environmentIn < 1 || experience.classList.contains("aj-switching"));
     const pickerInert = pickerIn < .55;
     if (picker.inert !== pickerInert) picker.inert = pickerInert;
     const experienceInert = phoneIn < .5;
@@ -562,8 +608,8 @@ import { talkLink } from "./talk-button.js";
         scene?.experience.remove();
         scene = null;
         selectJourney = null;
-        stopJourneySwitch?.();
-        stopJourneySwitch = null;
+        clearTimeout(switchTimer);
+        switchTimer = 0;
         io?.disconnect();
       }
       return;
