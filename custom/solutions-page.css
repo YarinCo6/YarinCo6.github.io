@@ -151,13 +151,32 @@
 }
 .sol-visual-image { padding: 0; background: #283d30; }
 .sol-visual-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% 53%; }
-.sol-visual-kiosk img { object-position: 52% 51%; }
-.sol-visual-app {
-  background: radial-gradient(ellipse at 28% 20%, #91b398, transparent 65%), linear-gradient(140deg, #d7e6d8, #283e33);
+/* the deck's own touchpoint photos, at their own proportions (label pills removed from the photos) */
+.sol-visual-deck { min-height: 0; aspect-ratio: 552 / 277; box-shadow: 0 18px 44px #1b33262e; }
+.sol-visual-deck img { object-position: center; }
+
+/* the deck's four steps under the hero */
+.sol-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 980px;
+  margin: clamp(26px, 4vw, 44px) auto 0;
+  padding: 0;
+  list-style: none;
 }
-.sol-visual-phone {
-  background: radial-gradient(ellipse at 80% 15%, #e2cba2, transparent 58%), linear-gradient(140deg, #768c70, #c8b88c);
+.sol-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #ffffff14;
+  color: #eef5ed;
+  font-size: clamp(14px, 1.4vw, 18px);
+  text-align: left;
 }
+.sol-steps b { color: #f2c94c; font-weight: 700; }
 .sp-device {
   width: min(100%, 254px);
   min-width: 0;
@@ -179,19 +198,6 @@
   font-size: 12px;
 }
 .sp-device-header span { color: #315c42; font-size: 11px; font-weight: 700; }
-.sol-phone-content { padding: 13px; }
-.sol-phone-content h3 { margin: 0; font-size: 17px; font-weight: 750; line-height: 1.2; letter-spacing: -.025em; }
-.sp-message {
-  margin: 0 0 12px;
-  padding: 8px 10px;
-  border-radius: 10px 10px 2px 10px;
-  background: #dfebdf;
-  font-size: 12px;
-  line-height: 1.35;
-}
-.sol-phone-stock, .sol-phone-input, .sol-phone-reply { margin: 6px 0; color: #355847; font-size: 11px; line-height: 1.4; }
-.sol-phone-input { margin-bottom: 9px; }
-.sol-phone-input span { padding-inline: 2px; }
 .sp-device-list { margin: 9px 0 0; padding: 0; list-style: none; }
 .sp-device-list li {
   display: flex;
@@ -228,39 +234,6 @@
 .sol-media .sp-copy { container-type: inline-size; }
 .sol-media h2 { font-size: min(clamp(33px, 4.6vw, 66px), 9.1cqi); }
 .sol-media h2 span { white-space: nowrap; }
-.sol-offer {
-  display: grid;
-  min-width: 0;
-  place-items: center;
-  margin: 0;
-  padding: clamp(20px, 4vw, 60px);
-  border-radius: clamp(17px, 2.2vw, 29px);
-  background: radial-gradient(ellipse at 76% 12%, #ecdfc0, transparent 63%), linear-gradient(122deg, #b2c7ad, #d4dec9);
-}
-.sol-receipt {
-  width: min(100%, 375px);
-  padding: clamp(16px, 3.6vw, 34px);
-  border: 1px solid #fff;
-  border-radius: 17px;
-  background: #fffff8;
-  box-shadow: 0 16px 40px #34452a2a;
-}
-.sol-receipt h3 { margin: 0 0 10px; font-size: clamp(17px, 2.7vw, 25px); font-weight: 750; line-height: 1.2; letter-spacing: -.025em; }
-.sol-receipt-items { margin: 0; padding: 0; list-style: none; }
-.sol-receipt-items li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 12px;
-  padding: 10px 8px;
-  color: #254030;
-  border-top: 1px solid #dce6d8;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.sol-receipt-items li > :last-child { flex-shrink: 0; font-size: 11px; }
-.sol-receipt-items .sol-offer-row { background: #e2efe0; }
-
 .sp-closing {
   padding: 39px 0;
   background: #173426;
@@ -285,6 +258,7 @@
   .sol-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; }
   .sol-tabs button { border-bottom: 1px solid #bcc9bb; }
   .sol-touch-panel { grid-template-columns: minmax(0, 1fr); gap: 21px; }
+  .sol-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   .sol-flow { grid-template-columns: minmax(0, 1fr); }
